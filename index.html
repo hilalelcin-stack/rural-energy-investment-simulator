@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kırsal Enerji Simülatörü v11</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0e1117;color:#c9d1d9;font-family:'Inter',system-ui,sans-serif;font-size:13px}
+:root{--s1:#161b22;--s2:#21262d;--s3:#2d333b;--bd:#30363d;--bd2:#444c56;
+  --acc:#e6a817;--tx:#c9d1d9;--mu:#8b949e;--sub:#484f58;
+  --gr:#3fb950;--rd:#f85149;--bl:#58a6ff;--tl:#39d0d8}
+.app{display:grid;gap:10px;padding:10px 12px;max-width:1440px;margin:0 auto}
+.row{display:grid;gap:10px}
+.r1{grid-template-columns:1fr 320px}
+.r2{grid-template-columns:280px 1fr}
+.full{grid-column:1/-1}
+.panel{background:var(--s1);border:1px solid var(--bd);padding:12px}
+.pt{font-size:.62rem;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.hdr{display:flex;align-items:center;justify-content:space-between}
+.hdr h1{font-size:.97rem;font-weight:700;color:var(--tx)}.hdr p{font-size:.63rem;color:var(--mu);margin-top:2px}
+.bdgs{display:flex;gap:5px}.b{font-size:.57rem;font-weight:600;padding:2px 7px;border:1px solid var(--bd2);color:var(--mu);background:var(--s2)}.b.a{background:var(--acc);color:#000;border-color:var(--acc)}
+.mpanel{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.mpanel>.pt{padding:9px 12px 0;margin-bottom:5px}
+#map{flex:1;min-height:300px;width:100%}
+.leaflet-container{font-family:'Inter',sans-serif!important}
+.pcard{padding:9px 12px;background:var(--s2);border-top:1px solid var(--bd)}
+.pname{font-size:.85rem;font-weight:700;color:var(--tx);margin-bottom:5px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.pi{font-size:.62rem;color:var(--mu);padding:3px 6px;background:var(--s1);border:1px solid var(--bd)}
+.pi span{color:var(--tx);font-weight:500;display:block;margin-top:1px}
+.une{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#160a0a;border-top:1px solid #3d1f22}
+.une-n{font-size:.97rem;font-weight:700;color:var(--rd)}.une-t{font-size:.61rem;color:#b07070;line-height:1.4}
+.dp{padding:7px 10px;border-top:1px solid var(--bd);max-height:165px;overflow-y:auto}
+.dp::-webkit-scrollbar{width:3px}.dp::-webkit-scrollbar-thumb{background:var(--bd2)}
+.dt{width:100%;border-collapse:collapse;font-size:.59rem}
+.dt th{background:var(--s3);color:var(--mu);padding:3px 5px;text-align:left;border-bottom:1px solid var(--bd);font-size:.56rem;font-weight:600;text-transform:uppercase;position:sticky;top:0}
+.dt td{padding:3px 5px;border-bottom:1px solid var(--bd)}
+.dt tr:hover td{background:var(--s2)}
+.recbox{padding:7px 12px;border-top:1px solid var(--bd);background:#0d1520;border-left:3px solid var(--acc)}
+.rbt{font-size:.61rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.rbtx{font-size:.65rem;color:#a0b8d0;line-height:1.5}
+.spanel{padding:9px 12px}
+.tabs{display:flex;gap:4px;margin-bottom:7px}
+.tab{flex:1;padding:5px 3px;border:1px solid var(--bd);background:transparent;color:var(--mu);cursor:pointer;font-size:.68rem;font-weight:500;font-family:inherit}
+.tab:hover{border-color:var(--bd2)}.tab.active{background:var(--acc);color:#000;border-color:var(--acc);font-weight:600}
+.mr{display:flex;gap:4px;margin-bottom:6px}
+.mt{flex:1;padding:4px 3px;border:1px solid var(--bd);background:transparent;color:var(--mu);cursor:pointer;font-size:.63rem;font-family:inherit}
+.mt.g{color:var(--gr);border-color:#1a3a1a;background:#0a1a0a}
+.mt.b2{color:var(--bl);border-color:#1a3060;background:#0a1020}
+.sdesc{font-size:.63rem;color:var(--mu);line-height:1.55;padding:6px 9px;background:var(--s2);border-left:2px solid var(--acc)}
+.warn{padding:5px 9px;background:#160a0a;border:1px solid #4a1a1a;color:#c07070;font-size:.61rem;margin-top:5px;line-height:1.5}
+.note{padding:5px 9px;background:#0a1020;border:1px solid var(--bd2);color:var(--bl);font-size:.61rem;margin-top:5px;line-height:1.5}
+.yrow{display:flex;align-items:center;gap:7px;margin-top:7px;padding:6px 9px;background:#081508;border:1px solid #1a3a1a}
+.yrow input{accent-color:var(--gr);width:13px;height:13px;cursor:pointer}
+.ylbl{font-size:.64rem;color:#80c880;line-height:1.4;cursor:pointer}
+.ydis{opacity:.3;pointer-events:none}
+.cpanel{padding:12px}
+.srow{margin-bottom:8px}
+.slbl{display:flex;justify-content:space-between;font-size:.65rem;margin-bottom:3px}
+.slbl .sn{color:var(--mu)}.slbl .sv{color:var(--acc);font-weight:600}
+input[type=range]{width:100%;height:4px;accent-color:var(--acc);cursor:pointer}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px}
+.kpi{padding:8px 6px;text-align:center;border:1px solid var(--bd);background:var(--s2);position:relative}
+.kv{font-size:.9rem;font-weight:700;color:var(--acc)}.kl{font-size:.56rem;color:var(--mu);margin-top:3px;line-height:1.3}
+.kh{position:absolute;top:4px;right:4px;width:12px;height:12px;background:var(--s3);color:var(--sub);font-size:.55rem;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--bd2)}
+.kh:hover{border-color:var(--acc);color:var(--acc)}
+.tip{position:fixed;background:var(--s3);border:1px solid var(--acc);padding:8px 12px;font-size:.66rem;max-width:230px;line-height:1.6;z-index:9999;pointer-events:none;display:none;color:var(--tx);box-shadow:0 8px 24px #0009}
+#cw{width:100%;height:155px}
+table{width:100%;border-collapse:collapse;font-size:.63rem}
+th{background:var(--s2);color:var(--mu);padding:5px 7px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap;font-size:.58rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+td{padding:4px 7px;border-bottom:1px solid var(--bd);color:var(--tx)}
+tr:hover td{background:var(--s2)}
+.pos{color:var(--gr);font-weight:600}.neg{color:var(--rd);font-weight:600}
+.ib{padding:6px 9px;background:#0a1020;border:1px solid var(--bd2);color:var(--tl);font-size:.63rem;margin-bottom:8px;line-height:1.55}
+.footer{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 12px}
+.btn{background:var(--acc);color:#000;border:none;padding:6px 14px;font-weight:600;font-size:.68rem;cursor:pointer;font-family:inherit}
+.btn:hover{opacity:.85}.btn.o{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.snote{font-size:.56rem;color:var(--sub);margin-left:auto;text-align:right;line-height:1.5}
+.rc{display:flex;flex-direction:column;gap:10px;height:100%}
+.npvpanel{flex:1;display:flex;flex-direction:column;min-height:155px}
+.npvpanel #cw{flex:1;min-height:155px}
+.legend{position:absolute;bottom:30px;right:10px;z-index:1000;background:rgba(22,27,34,0.88);border:1px solid var(--bd);padding:7px 10px;font-size:.6rem;color:var(--mu);border-radius:4px}
+.legend-row{display:flex;align-items:center;gap:5px;margin-bottom:3px}
+.lsq{width:12px;height:12px;border-radius:2px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="panel hdr full">
+  <div><h1>⚡ Kırsal Enerji Yatırım ve Karar Destek Simülatörü</h1>
+  <p>Türkiye 81 İl · Güneş / Rüzgar / Şebeke · NASA POWER + ERA5 + EPDK 2024 + YEKDEM</p></div>
+  <div class="bdgs"><span class="b a">NASA POWER</span><span class="b">ERA5</span><span class="b">EPDK 2024</span><span class="b">YEKDEM</span><span class="b">v11</span></div>
+</div>
+
+<div class="row r1">
+  <div class="panel mpanel" style="position:relative">
+    <div class="pt">Türkiye Fiziki Haritası — İl Seçimi &amp; Elektriksiz Bölgeler</div>
+    <div id="map"></div>
+    <div class="legend" id="mapLegend" style="display:none">
+      <div style="font-weight:600;color:var(--acc);margin-bottom:4px;font-size:.61rem">Elektriksiz Yoğunluk</div>
+      <div class="legend-row"><div class="lsq" style="background:transparent;border:1px dashed #888"></div><span>Elektrikli</span></div>
+      <div class="legend-row"><div class="lsq" style="background:#f0d68a"></div><span>Düşük</span></div>
+      <div class="legend-row"><div class="lsq" style="background:#e09040"></div><span>Orta</span></div>
+      <div class="legend-row"><div class="lsq" style="background:#c25a30"></div><span>Yüksek</span></div>
+      <div class="legend-row"><div class="lsq" style="background:#8e2820"></div><span>Çok Yüksek</span></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="panel" style="padding:0;overflow:hidden">
+      <div class="pcard">
+        <div class="pname" id="pName">Antalya</div>
+        <div class="pgrid" id="pDet"></div>
+      </div>
+      <div id="uneDiv"></div>
+      <div class="dp" id="distPanel"><div style="font-size:.62rem;color:var(--mu)">İle tıklayınca ilçe bilgisi görünür</div></div>
+      <div class="recbox"><div class="rbt">📊 Öneri Gerekçesi</div><div class="rbtx" id="recTxt">—</div></div>
+    </div>
+
+    <div class="panel spanel">
+      <div class="pt">Kaynak &amp; Sistem</div>
+      <div class="tabs">
+        <button class="tab active" onclick="setSrc('solar',this)">☀️ Güneş</button>
+        <button class="tab" onclick="setSrc('wind',this)">💨 Rüzgar</button>
+        <button class="tab" onclick="setSrc('grid',this)">🔌 Şebeke</button>
+      </div>
+      <div id="sysRow" class="mr">
+        <button class="mt g active" onclick="setSys('offgrid',this)">📦 Off-Grid</button>
+        <button class="mt b2" onclick="setSys('ongrid',this)">🔗 On-Grid</button>
+        <button class="mt" id="invBtn" onclick="togInv()" style="flex:.8;font-size:.6rem">🏛 Kamu</button>
+      </div>
+      <div class="sdesc" id="sdesc"></div>
+      <div id="wWarn"></div><div id="gNote"></div>
+      <div class="yrow" id="yekRow">
+        <input type="checkbox" id="yek" onchange="render()">
+        <label class="ylbl" for="yek"><b>YEKDEM</b> — 10 yıl devlet alım garantisi (On-Grid) · Güneş 0.133$/kWh · Rüzgar 0.073$/kWh</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row r2">
+  <div class="panel cpanel">
+    <div class="pt">Kontrol Değişkenleri</div>
+    <div class="srow"><div class="slbl"><span class="sn">Hane Sayısı</span><span class="sv" id="v_h">50 hane</span></div><input type="range" min="10" max="300" value="50" oninput="upd('hane',this.value,'hane')"></div>
+    <div class="srow"><div class="slbl"><span class="sn">Arazi Eğimi</span><span class="sv" id="v_e">15%</span></div><input type="range" min="0" max="45" value="15" oninput="upd('egim',this.value,'%')"></div>
+    <div class="srow" id="rd_dist"><div class="slbl"><span class="sn">Şebekeye Mesafe</span><span class="sv" id="v_d">35 km</span></div><input type="range" min="1" max="80" value="35" oninput="upd('dist',this.value,' km')"></div>
+    <div class="srow"><div class="slbl"><span class="sn">Elektrik Satış Fiyatı</span><span class="sv" id="v_p">6.5 ₺/kWh</span></div><input type="range" min="3" max="15" step="0.5" value="6.5" oninput="upd('price',this.value,' ₺/kWh')"></div>
+    <div class="srow"><div class="slbl"><span class="sn">PTF — Toptan Maliyet</span><span class="sv" id="v_ptf">4.5 ₺/kWh</span></div><input type="range" min="1" max="12" step="0.5" value="4.5" oninput="upd('ptf',this.value,' ₺/kWh')"></div>
+    <div class="srow"><div class="slbl"><span class="sn">Dolar/TL Kuru <span style="font-size:.57rem;color:var(--sub)">(PPP ile büyür)</span></span><span class="sv" id="v_k">38 ₺/$</span></div><input type="range" min="20" max="80" value="38" oninput="upd('kur',this.value,' ₺/$')"></div>
+    <div class="srow"><div class="slbl"><span class="sn">Yıllık Enflasyon</span><span class="sv" id="v_enf">40%</span></div><input type="range" min="5" max="80" value="40" oninput="upd('enf',this.value,'%')"></div>
+    <div class="srow"><div class="slbl"><span class="sn">Nüfus Artış Oranı</span><span class="sv" id="v_n">+1.5%/yıl</span></div><input type="range" min="-3" max="5" step="0.5" value="1.5" oninput="upd('nuf',this.value,'%/yıl',true)"></div>
+    <div class="srow"><div class="slbl"><span class="sn">Tüketim Artışı <span style="font-size:.57rem;color:var(--sub)">(elektrifikasyon)</span></span><span class="sv" id="v_cg">+2%/yıl</span></div><input type="range" min="0" max="8" step="0.5" value="2" oninput="upd('cg',this.value,'%/yıl')"></div>
+    <div class="srow"><div class="slbl"><span class="sn">Analiz Süresi</span><span class="sv" id="v_y">15 yıl</span></div><input type="range" min="5" max="25" value="15" oninput="upd('yil',this.value,' yıl')"></div>
+  </div>
+  <div class="rc">
+    <div class="panel" style="padding:11px">
+      <div class="pt">Simülasyon Sonuçları</div>
+      <div class="kg">
+        <div class="kpi"><div class="kh" onclick="tip(this,'CAPEX: Güneş/Rüzgar = USD×kur(y0). Şebeke = %60 USD×kur + %40 TL. Kur artınca her ikisi pahalanır.')">?</div><div class="kv" id="k_c">—</div><div class="kl">Başlangıç Yatırımı</div></div>
+        <div class="kpi"><div class="kh" onclick="tip(this,'Geri Dönüş Süresi. Off-Grid güneşte 10. yıl batarya yenileme + yıllık %2.5 kapasite düşüşü dahil.')">?</div><div class="kv" id="k_r">—</div><div class="kl">Geri Dönüş Süresi</div></div>
+        <div class="kpi"><div class="kh" onclick="tip(this,'NPV: Nominal nakit akışı Fisher ile indirgenir (rNom=(1+%8)×(1+enf)-1). Kur PPP ile büyür: kurYr=kur×((1+enf)/1.03)^yr.')">?</div><div class="kv" id="k_n">—</div><div class="kl">Net Bugünkü Değer</div></div>
+        <div class="kpi"><div class="kv" id="k_v">—</div><div class="kl">1. Yıl Geliri</div></div>
+        <div class="kpi"><div class="kv" id="k_pr">—</div><div class="kl">Yıllık Üretim (MWh)</div></div>
+        <div class="kpi"><div class="kh" onclick="tip(this,'Tüm kaynaklar NPV ile karşılaştırılır. Rüzgar CF<%15 → fizibilite dışı. NaN/Infinity koruması aktif.')">?</div><div class="kv" id="k_rec">—</div><div class="kl">Optimum Kaynak</div></div>
+      </div>
+    </div>
+    <div class="panel npvpanel" style="padding:11px">
+      <div class="pt">NPV Eğrisi</div>
+      <div id="cw"><canvas id="nc"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel full" style="padding:12px">
+  <div class="pt">Duyarlılık Analizi</div>
+  <div class="ib">💡 Her satırda yalnızca bir faktör değiştirilir. Kur artışı hem güneş/rüzgar hem şebeke maliyetini artırır. Tüketim artışı şebeke kapasite aşım yılını öne çeker. Rüzgar CF&lt;%15 → fizibilite dışı gösterilir.</div>
+  <table>
+    <thead><tr><th>Senaryo</th><th>Değişim</th><th>Uygulanan</th><th>CAPEX</th><th>Geri Dönüş</th><th>NPV</th><th>Sonuç</th></tr></thead>
+    <tbody id="stb"></tbody>
+  </table>
+</div>
+
+<div class="panel full footer">
+  <button class="btn" onclick="expCSV()">⬇ CSV</button>
+  <button class="btn o" onclick="expJSON()">⬇ JSON</button>
+  <div class="snote">NASA POWER (GHI) · ERA5 (Rüzgar) · EPDK 2024 · YEKDEM · TEİAŞ</div>
+</div>
+</div>
+<div class="tip" id="tipEl"></div>
+
+<script>
+// ════════════════════════════════════
+// 81 İL VERİSİ
+// ════════════════════════════════════
+const P81=[
+  {id:1,n:"Adana",la:37.00,lo:35.33,ghi:1820,w:3.5,t:2,cl:"Akdeniz",el:65,u:2},
+  {id:2,n:"Adıyaman",la:37.76,lo:38.27,ghi:1780,w:3.2,t:3,cl:"Sıcak Karasal",el:678,u:10},
+  {id:3,n:"Afyonkarahisar",la:38.76,lo:30.54,ghi:1680,w:3.8,t:2,cl:"Karasal",el:1030,u:3},
+  {id:4,n:"Ağrı",la:39.72,lo:43.05,ghi:1620,w:3.4,t:3,cl:"Kara İklimi",el:1650,u:15},
+  {id:5,n:"Amasya",la:40.65,lo:35.83,ghi:1550,w:3.1,t:2,cl:"Karadeniz",el:412,u:3},
+  {id:6,n:"Ankara",la:39.92,lo:32.85,ghi:1720,w:3.9,t:1,cl:"Karasal",el:938,u:1},
+  {id:7,n:"Antalya",la:36.90,lo:30.70,ghi:1900,w:3.8,t:3,cl:"Akdeniz",el:45,u:1},
+  {id:8,n:"Artvin",la:41.18,lo:41.82,ghi:1380,w:3.6,t:3,cl:"Karadeniz",el:600,u:8},
+  {id:9,n:"Aydın",la:37.85,lo:27.85,ghi:1780,w:4.2,t:2,cl:"Akdeniz",el:62,u:1},
+  {id:10,n:"Balıkesir",la:39.65,lo:27.88,ghi:1620,w:4.8,t:2,cl:"Geçiş",el:98,u:2},
+  {id:11,n:"Bilecik",la:40.15,lo:30.07,ghi:1580,w:3.5,t:2,cl:"Geçiş",el:520,u:2},
+  {id:12,n:"Bingöl",la:38.88,lo:40.50,ghi:1680,w:3.3,t:3,cl:"Kara İklimi",el:1150,u:12},
+  {id:13,n:"Bitlis",la:38.40,lo:42.10,ghi:1620,w:3.1,t:3,cl:"Kara İklimi",el:1580,u:14},
+  {id:14,n:"Bolu",la:40.73,lo:31.61,ghi:1520,w:3.4,t:3,cl:"Karadeniz",el:742,u:3},
+  {id:15,n:"Burdur",la:37.72,lo:30.29,ghi:1780,w:4.1,t:2,cl:"Akd.-Karasal",el:957,u:2},
+  {id:16,n:"Bursa",la:40.18,lo:29.07,ghi:1580,w:3.6,t:2,cl:"Akd.-Karasal",el:155,u:1},
+  {id:17,n:"Çanakkale",la:40.15,lo:26.41,ghi:1620,w:5.8,t:2,cl:"Akdeniz",el:4,u:1},
+  {id:18,n:"Çankırı",la:40.60,lo:33.62,ghi:1620,w:3.4,t:2,cl:"Karasal",el:756,u:3},
+  {id:19,n:"Çorum",la:40.55,lo:34.95,ghi:1580,w:3.5,t:2,cl:"Karasal",el:798,u:3},
+  {id:20,n:"Denizli",la:37.78,lo:29.09,ghi:1750,w:4.3,t:2,cl:"Akdeniz",el:358,u:1},
+  {id:21,n:"Diyarbakır",la:37.91,lo:40.22,ghi:1820,w:4.5,t:1,cl:"Sıcak Karasal",el:675,u:5},
+  {id:22,n:"Edirne",la:41.68,lo:26.56,ghi:1580,w:4.2,t:1,cl:"Geçiş",el:41,u:1},
+  {id:23,n:"Elazığ",la:38.67,lo:39.22,ghi:1720,w:3.8,t:3,cl:"Kara İklimi",el:1000,u:7},
+  {id:24,n:"Erzincan",la:39.75,lo:39.49,ghi:1650,w:3.5,t:3,cl:"Kara İklimi",el:1185,u:10},
+  {id:25,n:"Erzurum",la:39.91,lo:41.27,ghi:1520,w:3.4,t:3,cl:"Kara İklimi",el:1890,u:14},
+  {id:26,n:"Eskişehir",la:39.78,lo:30.52,ghi:1650,w:3.9,t:1,cl:"Karasal",el:792,u:2},
+  {id:27,n:"Gaziantep",la:37.07,lo:37.38,ghi:1820,w:4.2,t:1,cl:"Sıcak Karasal",el:855,u:3},
+  {id:28,n:"Giresun",la:40.91,lo:38.39,ghi:1380,w:3.8,t:3,cl:"Karadeniz",el:354,u:5},
+  {id:29,n:"Gümüşhane",la:40.46,lo:39.48,ghi:1480,w:3.3,t:3,cl:"Karadeniz",el:1218,u:8},
+  {id:30,n:"Hakkari",la:37.57,lo:43.74,ghi:1680,w:3.2,t:3,cl:"Kara İklimi",el:1780,u:20},
+  {id:31,n:"Hatay",la:36.40,lo:36.34,ghi:1820,w:3.5,t:2,cl:"Akdeniz",el:100,u:2},
+  {id:32,n:"Isparta",la:37.76,lo:30.55,ghi:1750,w:4.0,t:2,cl:"Akd.-Karasal",el:1035,u:2},
+  {id:33,n:"Mersin",la:36.80,lo:34.63,ghi:1850,w:3.6,t:2,cl:"Akdeniz",el:3,u:2},
+  {id:34,n:"İstanbul",la:41.01,lo:28.95,ghi:1520,w:4.1,t:1,cl:"Geçiş",el:41,u:0},
+  {id:35,n:"İzmir",la:38.42,lo:27.14,ghi:1750,w:5.2,t:2,cl:"Akdeniz",el:25,u:1},
+  {id:36,n:"Kars",la:40.60,lo:43.10,ghi:1480,w:3.8,t:3,cl:"Kara İklimi",el:1768,u:12},
+  {id:37,n:"Kastamonu",la:41.37,lo:33.78,ghi:1500,w:3.3,t:3,cl:"Karadeniz",el:800,u:4},
+  {id:38,n:"Kayseri",la:38.73,lo:35.49,ghi:1720,w:4.5,t:2,cl:"Karasal",el:1058,u:2},
+  {id:39,n:"Kırklareli",la:41.73,lo:27.22,ghi:1560,w:4.5,t:1,cl:"Geçiş",el:241,u:1},
+  {id:40,n:"Kırşehir",la:39.14,lo:34.16,ghi:1680,w:4.2,t:1,cl:"Karasal",el:986,u:2},
+  {id:41,n:"Kocaeli",la:40.85,lo:29.88,ghi:1500,w:3.8,t:1,cl:"Geçiş",el:76,u:1},
+  {id:42,n:"Konya",la:37.87,lo:32.49,ghi:1780,w:4.2,t:1,cl:"Karasal",el:1021,u:2},
+  {id:43,n:"Kütahya",la:39.42,lo:29.98,ghi:1620,w:3.7,t:2,cl:"Karasal",el:969,u:2},
+  {id:44,n:"Malatya",la:38.35,lo:38.31,ghi:1750,w:3.9,t:3,cl:"Kara İklimi",el:945,u:5},
+  {id:45,n:"Manisa",la:38.62,lo:27.43,ghi:1700,w:4.6,t:2,cl:"Akdeniz",el:71,u:1},
+  {id:46,n:"Kahramanmaraş",la:37.58,lo:36.94,ghi:1820,w:3.8,t:3,cl:"Sıcak Karasal",el:568,u:4},
+  {id:47,n:"Mardin",la:37.31,lo:40.74,ghi:1850,w:4.3,t:1,cl:"Sıcak Karasal",el:1080,u:7},
+  {id:48,n:"Muğla",la:37.21,lo:28.37,ghi:1820,w:4.5,t:2,cl:"Akdeniz",el:646,u:1},
+  {id:49,n:"Muş",la:38.73,lo:41.50,ghi:1580,w:3.2,t:3,cl:"Kara İklimi",el:1420,u:14},
+  {id:50,n:"Nevşehir",la:38.62,lo:34.72,ghi:1720,w:4.0,t:1,cl:"Karasal",el:1260,u:2},
+  {id:51,n:"Niğde",la:37.97,lo:34.68,ghi:1720,w:4.1,t:2,cl:"Karasal",el:1347,u:2},
+  {id:52,n:"Ordu",la:40.98,lo:37.88,ghi:1380,w:3.5,t:3,cl:"Karadeniz",el:92,u:4},
+  {id:53,n:"Rize",la:41.02,lo:40.52,ghi:1320,w:3.2,t:3,cl:"Karadeniz",el:8,u:6},
+  {id:54,n:"Sakarya",la:40.69,lo:30.43,ghi:1500,w:3.6,t:2,cl:"Karadeniz",el:30,u:1},
+  {id:55,n:"Samsun",la:41.29,lo:36.33,ghi:1450,w:4.2,t:2,cl:"Karadeniz",el:45,u:2},
+  {id:56,n:"Siirt",la:37.93,lo:41.95,ghi:1780,w:3.5,t:3,cl:"Sıcak Karasal",el:900,u:10},
+  {id:57,n:"Sinop",la:42.02,lo:35.15,ghi:1420,w:5.5,t:3,cl:"Karadeniz",el:26,u:3},
+  {id:58,n:"Sivas",la:39.75,lo:37.02,ghi:1650,w:3.8,t:2,cl:"Kara İklimi",el:1285,u:5},
+  {id:59,n:"Tekirdağ",la:40.98,lo:27.51,ghi:1560,w:4.3,t:1,cl:"Geçiş",el:141,u:1},
+  {id:60,n:"Tokat",la:40.31,lo:36.55,ghi:1550,w:3.3,t:2,cl:"Karadeniz",el:623,u:3},
+  {id:61,n:"Trabzon",la:41.00,lo:39.72,ghi:1350,w:3.8,t:3,cl:"Karadeniz",el:39,u:2},
+  {id:62,n:"Tunceli",la:39.10,lo:39.55,ghi:1650,w:3.4,t:3,cl:"Kara İklimi",el:985,u:12},
+  {id:63,n:"Şanlıurfa",la:37.16,lo:38.79,ghi:1950,w:4.8,t:1,cl:"Sıcak Karasal",el:547,u:6},
+  {id:64,n:"Uşak",la:38.68,lo:29.41,ghi:1680,w:4.0,t:2,cl:"Karasal",el:918,u:2},
+  {id:65,n:"Van",la:38.50,lo:43.38,ghi:1680,w:3.5,t:3,cl:"Kara İklimi",el:1665,u:15},
+  {id:66,n:"Yozgat",la:39.82,lo:34.81,ghi:1620,w:3.7,t:2,cl:"Karasal",el:1298,u:3},
+  {id:67,n:"Zonguldak",la:41.45,lo:31.80,ghi:1450,w:3.9,t:3,cl:"Karadeniz",el:138,u:2},
+  {id:68,n:"Aksaray",la:38.37,lo:34.04,ghi:1720,w:4.2,t:1,cl:"Karasal",el:967,u:2},
+  {id:69,n:"Bayburt",la:40.26,lo:40.23,ghi:1450,w:3.2,t:3,cl:"Kara İklimi",el:1668,u:10},
+  {id:70,n:"Karaman",la:37.18,lo:33.22,ghi:1780,w:4.0,t:1,cl:"Karasal",el:1039,u:2},
+  {id:71,n:"Kırıkkale",la:39.85,lo:33.51,ghi:1650,w:3.6,t:1,cl:"Karasal",el:694,u:1},
+  {id:72,n:"Batman",la:37.89,lo:41.13,ghi:1820,w:3.8,t:2,cl:"Sıcak Karasal",el:540,u:6},
+  {id:73,n:"Şırnak",la:37.52,lo:42.46,ghi:1780,w:3.4,t:3,cl:"Sıcak Karasal",el:1210,u:18},
+  {id:74,n:"Bartın",la:41.63,lo:32.34,ghi:1450,w:3.5,t:3,cl:"Karadeniz",el:38,u:2},
+  {id:75,n:"Ardahan",la:41.11,lo:42.70,ghi:1420,w:3.6,t:3,cl:"Kara İklimi",el:1829,u:15},
+  {id:76,n:"Iğdır",la:39.92,lo:44.05,ghi:1680,w:4.2,t:1,cl:"Kara İklimi",el:845,u:8},
+  {id:77,n:"Yalova",la:40.65,lo:29.27,ghi:1500,w:3.7,t:2,cl:"Geçiş",el:5,u:1},
+  {id:78,n:"Karabük",la:41.20,lo:32.62,ghi:1480,w:3.4,t:3,cl:"Karadeniz",el:722,u:2},
+  {id:79,n:"Kilis",la:36.72,lo:37.12,ghi:1880,w:3.9,t:1,cl:"Sıcak Karasal",el:652,u:2},
+  {id:80,n:"Osmaniye",la:37.07,lo:36.25,ghi:1820,w:3.6,t:3,cl:"Akdeniz",el:136,u:2},
+  {id:81,n:"Düzce",la:40.84,lo:31.16,ghi:1450,w:3.5,t:2,cl:"Karadeniz",el:114,u:2}
+];
+const PAREA={1:13844,2:7614,3:14230,4:11376,5:5520,6:25706,7:20723,8:7436,9:8007,10:14292,11:4307,12:8125,13:8022,14:11051,15:7175,16:11043,17:9887,18:8369,19:12820,20:11868,21:15355,22:6241,23:9153,24:11903,25:25065,26:13652,27:6222,28:6934,29:6575,30:7729,31:5403,32:8933,33:15853,34:5461,35:11869,36:9590,37:13108,38:16917,39:6550,40:6570,41:3626,42:38257,43:11875,44:12313,45:13120,46:14327,47:8891,48:13338,49:8196,50:5467,51:7312,52:6001,53:3920,54:4817,55:9579,56:5406,57:5862,58:28488,59:6218,60:9958,61:4685,62:7774,63:18584,64:5341,65:19069,66:14123,67:3644,68:7626,69:3652,70:9163,71:4365,72:4694,73:7172,74:2143,75:5557,76:3587,77:846,78:3987,79:1521,80:3767,81:2875};
+const DCNT={1:15,2:9,3:18,4:12,5:13,6:25,7:19,8:8,9:17,10:19,11:8,12:8,13:10,14:14,15:11,16:17,17:12,18:12,19:14,20:19,21:9,22:9,23:11,24:9,25:20,26:14,27:9,28:15,29:8,30:7,31:15,32:13,33:12,34:39,35:30,36:12,37:19,38:16,39:9,40:7,41:12,42:31,43:13,44:10,45:17,46:16,47:9,48:15,49:10,50:8,51:9,52:19,53:12,54:9,55:17,56:9,57:9,58:17,59:9,60:15,61:18,62:6,63:11,64:8,65:12,66:14,67:11,68:7,69:6,70:9,71:7,72:9,73:10,74:5,75:7,76:9,77:5,78:4,79:3,80:9,81:8};
+
+// ════════════════════════════════════
+// SİMÜLASYON — MURAT HOCA DÜZELTMELERİ v10
+// ════════════════════════════════════
+const C={
+  SOLAR_PR:0.75,
+  SOLAR_USD:921,       // $/kWp (35.000÷38)
+  SOLAR_MAINT:0.015,
+  BATT_RATIO:0.35,     // off-grid batarya = %35 CAPEX
+  BATT_YEAR:10,
+  BATT_DEG:0.025,      // [YENİ] yıllık %2.5 batarya kapasite düşüşü
+  CF_MIN:0.15,         // [YENİ] rüzgar fizibilite eşiği — CF<%15 → fizibil değil
+  TBN_KW:50,
+  TBN_USD:65789,       // $/türbin
+  TBN_MAINT:0.025,
+  WIND_MIN:4.0,
+  GRID_KM_USD:2368,    // $/km malzeme (%60 USD)
+  GRID_KM_TL:60000,    // TL/km işçilik (%40)
+  GRID_TRAFO_USD:3947,
+  GRID_TRAFO_TL:100000,
+  GRID_MAINT:0.035,
+  TRAFO_CAP:1.25,
+  KWH_HANE:3600,       // kWh/yıl/hane başlangıç
+  REAL_DISC:0.08,
+  YEK_S:0.133,YEK_W:0.073,YEK_YR:10,
+  USD_ENF:0.03
+};
+
+// [YENİ] Tüketim artışıyla hane başı yıllık kWh
+function kwhHane(p,yr){
+  return C.KWH_HANE*Math.pow(1+(p.cg||2)/100,yr);
+}
+
+function kurYr(p,yr){return p.kur*Math.pow((1+p.enf/100)/(1+C.USD_ENF),yr)}
+function slopeM(s){return 1+Math.max(0,s-5)*0.02}
+
+// [FIX #3] windCF ile fizibilite filtresi ayrıldi
+function windCFRaw(ws){
+  if(ws<C.WIND_MIN)return 0;
+  return Math.min(0.38,Math.pow(ws/11,3)*2.0);
+}
+function windFeasible(ws){
+  const cf=windCFRaw(ws);
+  return cf>=C.CF_MIN; // CF<%15 → fizibil değil
+}
+function windCF(ws){
+  if(!windFeasible(ws))return 0;
+  return windCFRaw(ws);
+}
+
+function kwpH(ghi){return C.KWH_HANE/(ghi*C.SOLAR_PR)}
+
+// [FIX] NaN/Infinity koruması
+function safe(v,def=0){return isFinite(v)&&!isNaN(v)?v:def}
+
+function calcCAPEX(src,p,prov){
+  try{
+    const sm=slopeM(p.egim);
+    if(src==='solar') return safe(p.hane*kwpH(prov.ghi)*C.SOLAR_USD*p.kur*sm);
+    if(src==='wind'){
+      const cf=windCF(prov.w);
+      if(cf===0)return Infinity;
+      const n=Math.ceil((p.hane*C.KWH_HANE/(cf*8760))/C.TBN_KW);
+      return safe(n*C.TBN_USD*p.kur*sm);
+    }
+    return safe(((p.dist*C.GRID_KM_USD+C.GRID_TRAFO_USD)*p.kur+(p.dist*C.GRID_KM_TL+C.GRID_TRAFO_TL))*sm);
+  }catch(e){return Infinity}
+}
+
+// [FIX #4] Tüketim artışı + kapasite aşım yılı
+function upgradeYr(p){
+  const initDem=p.hane*C.KWH_HANE;
+  const cap=initDem*C.TRAFO_CAP;
+  for(let yr=1;yr<=p.yil;yr++){
+    const dem=p.hane*Math.pow(1+p.nuf/100,yr)*kwhHane(p,yr);
+    if(dem>cap)return yr;
+  }
+  return null;
+}
+
+// [FIX #4] Batarya degradasyonu: off-grid güneş kapasitesi yıllık düşer
+function solarProdWithDeg(prov,p,h,yr){
+  const capFixed=prov.ghi*C.SOLAR_PR*kwpH(prov.ghi)*p.hane;
+  const degradedCap=capFixed*Math.pow(1-C.BATT_DEG,Math.min(yr,C.BATT_YEAR-1));
+  const dem=h*kwhHane(p,yr);
+  return Math.min(degradedCap,dem);
+}
+
+function calcRev(src,p,prov,yr,sys,yekOn,inv){
+  try{
+    const kur=kurYr(p,yr);
+    const prNom=p.price*Math.pow(1+p.enf/100,yr);
+    const h=p.hane*Math.pow(1+p.nuf/100,yr);
+    const annDem=h*kwhHane(p,yr);
+
+    if(src==='solar'){
+      const pF=prov.ghi*C.SOLAR_PR*kwpH(prov.ghi)*p.hane;
+      if(sys==='offgrid'){
+        // [FIX #4] batarya degradasyonu
+        const eff=solarProdWithDeg(prov,p,h,yr);
+        return safe(eff*prNom);
+      }
+      const self=Math.min(pF,annDem),excess=Math.max(0,pF-annDem);
+      const yp=yekOn&&yr<=C.YEK_YR?C.YEK_S*kur:prNom*0.7;
+      return safe(self*prNom+excess*yp);
+    }
+    if(src==='wind'){
+      const cf=windCF(prov.w);if(cf===0)return 0;
+      const n=Math.ceil((p.hane*C.KWH_HANE/(cf*8760))/C.TBN_KW);
+      const tP=n*C.TBN_KW*cf*8760;
+      if(sys==='ongrid'){
+        const self=Math.min(tP,annDem),ex=Math.max(0,tP-annDem);
+        const yp=yekOn&&yr<=C.YEK_YR?C.YEK_W*kur:prNom*0.7;
+        return safe(self*prNom+ex*yp);
+      }
+      return safe(Math.min(tP,annDem)*prNom);
+    }
+    const ptfNom=(p.ptf||4.5)*Math.pow(1+p.enf/100,yr);
+    if(inv==='kamu') return safe(annDem*prNom);
+    return safe(annDem*(prNom-ptfNom));
+  }catch(e){return 0}
+}
+
+function calcExtra(src,capex,p,yr,sys){
+  let ex=0;
+  if(src==='solar'&&sys==='offgrid'&&yr===C.BATT_YEAR)
+    ex+=safe(capex/p.kur*C.BATT_RATIO*kurYr(p,yr));
+  if(src==='grid'&&yr===upgradeYr(p))
+    ex+=safe((C.GRID_TRAFO_USD*kurYr(p,yr)+C.GRID_TRAFO_TL)*Math.pow(1+p.enf/100,yr));
+  return ex;
+}
+
+function calcProd(src,p,prov){
+  if(src==='solar') return safe(prov.ghi*C.SOLAR_PR*kwpH(prov.ghi)*p.hane/1000,0);
+  if(src==='wind'){const cf=windCF(prov.w);if(cf===0)return 0;
+    const n=Math.ceil((p.hane*C.KWH_HANE/(cf*8760))/C.TBN_KW);return safe(n*C.TBN_KW*cf*8760/1000,0);}
+  return safe(p.hane*C.KWH_HANE/1000,0);
+}
+
+// [FIX #3] Rüzgar fizibilite kontrolü — CF<%15 → fizibil değil
+function checkWindFeasible(prov){
+  if(prov.w<C.WIND_MIN)return{ok:false,reason:`Rüzgar hızı ${prov.w} m/s — minimum eşiğin (${C.WIND_MIN} m/s) altında.`};
+  const cf=windCFRaw(prov.w);
+  if(cf<C.CF_MIN)return{ok:false,reason:`Rüzgar CF %${(cf*100).toFixed(1)} — ticari eşiğin (%${(C.CF_MIN*100).toFixed(0)}) altında. Bu ilde rüzgar fizibil değildir.`};
+  return{ok:true};
+}
+
+function simulate(src,prov,p,sys,yekOn,inv){
+  try{
+    if(src==='wind'){
+      const chk=checkWindFeasible(prov);
+      if(!chk.ok)return{capex:0,roi:null,npv:-1e12,rev1:0,prod:0,years:[],uYr:null,error:chk.reason};
+    }
+    const capex=calcCAPEX(src,p,prov);
+    if(!isFinite(capex)||capex<=0)return{capex:0,roi:null,npv:-1e12,rev1:0,prod:0,years:[],uYr:null,error:'CAPEX hesaplanamadı'};
+    const rNom=safe((1+C.REAL_DISC)*(1+p.enf/100)-1,0.5);
+    const uYr=src==='grid'?upgradeYr(p):null;
+    const effSys=src==='grid'?'ongrid':sys;
+    let cum=-capex,roi=null;const yrs=[];
+    for(let yr=1;yr<=p.yil;yr++){
+      const rev=calcRev(src,p,prov,yr,effSys,yekOn,inv);
+      const maint=safe(capex*(src==='wind'?C.TBN_MAINT:src==='grid'?C.GRID_MAINT:C.SOLAR_MAINT)*Math.pow(1+p.enf/100,yr));
+      const extra=calcExtra(src,capex,p,yr,effSys);
+      const disc=safe((rev-maint-extra)/Math.pow(1+rNom,yr));
+      cum=safe(cum+disc);
+      if(roi===null&&cum>=0)roi=yr*12;
+      yrs.push({yr,rev:Math.round(rev),maint:Math.round(maint),extra:Math.round(extra),disc:Math.round(disc),cum:Math.round(cum)});
+    }
+    return{capex:Math.round(capex),roi,npv:Math.round(cum),
+      rev1:Math.round(calcRev(src,p,prov,1,effSys,yekOn,inv)),
+      prod:Math.round(calcProd(src,p,prov)*10)/10,years:yrs,uYr,error:null};
+  }catch(e){return{capex:0,roi:null,npv:-1e12,rev1:0,prod:0,years:[],uYr:null,error:'Hesaplama hatası'};}
+}
+
+function recommend(prov,p,sys,yekOn,inv){
+  const opts=['solar','grid'];
+  if(checkWindFeasible(prov).ok)opts.push('wind');
+  return opts.reduce((b,s)=>{
+    const r=simulate(s,prov,p,sys,yekOn,inv);
+    return(!b||r.npv>b.npv)?{s,npv:r.npv}:b;
+  },null)?.s||'solar';
+}
+
+function recReason(prov,p,sys,yekOn,inv){
+  const sr=simulate('solar',prov,p,sys,yekOn,inv);
+  const gr=simulate('grid',prov,p,sys,yekOn,inv);
+  const wchk=checkWindFeasible(prov);
+  const wr=wchk.ok?simulate('wind',prov,p,sys,yekOn,inv):null;
+  const rec=recommend(prov,p,sys,yekOn,inv);
+  const f=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(1)+' M₺':(n/1e3).toFixed(0)+' B₺';
+  const pts=[];
+  if(rec==='solar'){
+    pts.push(`${prov.n}'de ${kwpH(prov.ghi).toFixed(2)} kWp/hane gerekli (GHI ${prov.ghi}).`);
+    if(p.dist>25)pts.push(`Şebeke ${p.dist} km uzak → hat ${f(gr.capex)} > güneş ${f(sr.capex)}.`);
+    else pts.push(`Güneş NPV (${f(sr.npv)}) > şebeke (${f(gr.npv)}).`);
+    if(!wchk.ok)pts.push(wchk.reason);
+    if(sys==='offgrid')pts.push(`Off-Grid: batarya degradasyonu (%2.5/yıl) + 10. yıl yenileme dahil.`);
+  } else if(rec==='grid'){
+    pts.push(`Hat maliyeti ${f(gr.capex)} < güneş ${f(sr.capex)}.`);
+    if(gr.uYr)pts.push(`Uyarı: ${gr.uYr}. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).`);
+  } else if(wr){
+    pts.push(`Rüzgar CF %${(windCF(prov.w)*100).toFixed(0)} — NPV ${f(wr.npv)} en yüksek.`);
+  }
+  if(yekOn&&sys==='ongrid')pts.push(`YEKDEM aktif: ilk ${C.YEK_YR} yıl garantili fiyat.`);
+  return pts.join(' ')||'Parametreleri ayarlayın.';
+}
+
+// ════════════════════════════════════
+// STATE
+// ════════════════════════════════════
+let SEL=P81[6],SRC='solar',SYS='offgrid',INV='kamu';
+let P={hane:50,egim:15,dist:35,price:6.5,ptf:4.5,kur:38,enf:40,nuf:1.5,cg:2,yil:15};
+let LAST=null,MAP,MLG;
+let provGeoJSON=null,activePL=null,activeVL=null,distLG=null;
+
+// ════════════════════════════════════
+// MAP — OpenTopoMap (terrain colors, reliable)
+// No text on markers → OpenTopoMap already has TR city names
+// ════════════════════════════════════
+function initMap(){
+  MAP=L.map('map',{zoomControl:true,maxZoom:17}).setView([39,35],5.8);
+  // Esri World Topo Map: ücretsiz, yüksek erişilebilirlikli, kabartma + yükselti
+  // renklendirmesi + Türkçe yer adları içerir. CDN tabanlı (Akamai/AWS); gri tile
+  // sorunu yaşamaz. OpenTopoMap'in güvenilirlik problemlerine alternatiftir.
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{
+    attribution:'Tiles © Esri — Esri, DeLorme, NAVTEQ, TomTom, USGS · OpenStreetMap katkıcıları',
+    maxZoom:17,keepBuffer:4,crossOrigin:true,
+    errorTileUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScAAAAAElFTkSuQmCC'
+  }).addTo(MAP);
+  MLG=L.layerGroup().addTo(MAP);
+  buildMk();
+}
+
+function ghiColor(g){
+  const t=Math.min(1,Math.max(0,(g-1300)/650));
+  return`rgba(${Math.round(20+t*220)},${Math.round(80+t*110)},${Math.round(230-t*195)},0.9)`;
+}
+
+// Sadece dot — metin yok (OpenTopoMap tile'ı zaten Türkçe şehir isimlerini yazıyor)
+function buildMk(){
+  MLG.clearLayers();
+  P81.forEach(p=>{
+    const sel=p.id===SEL.id,sz=sel?13:7;
+    const icon=L.divIcon({className:'',iconAnchor:[sz/2,sz/2],html:`
+      <div style="width:${sz}px;height:${sz}px;border-radius:50%;
+        background:${sel?'#e6a817':ghiColor(p.ghi)};
+        border:${sel?'2.5px solid #fff':'1.5px solid rgba(255,255,255,0.6)'};
+        box-shadow:${sel?'0 0 0 3px rgba(230,168,23,0.35),0 2px 8px rgba(0,0,0,0.5)':'0 1px 3px rgba(0,0,0,0.35)'};
+        cursor:pointer"></div>`});
+    L.marker([p.la,p.lo],{icon}).on('click',()=>selProv(p))
+      .bindTooltip(`<b>${p.n}</b> · GHI: ${p.ghi} · Rüzgar: ${p.w} m/s · ${p.cl}`,{direction:'top',offset:[0,-10]})
+      .addTo(MLG);
+  });
+}
+
+// Province GeoJSON
+async function loadProvGeo(){
+  if(provGeoJSON)return;
+  try{
+    const r=await fetch('https://cdn.jsdelivr.net/gh/cihadturhan/tr-geojson@master/geo/tr-cities-utf8.json');
+    provGeoJSON=await r.json();
+  }catch(e){console.warn('Province GeoJSON yüklenemedi')}
+}
+
+function findFeat(prov){
+  if(!provGeoJSON)return null;
+  return provGeoJSON.features.find(f=>{
+    if(parseInt(f.properties.id)===prov.id)return true;
+    const norm=s=>(s||'').toLowerCase().replace(/[ğşıöüç]/g,c=>({ğ:'g',ş:'s',ı:'i',ö:'o',ü:'u',ç:'c'}[c])||c);
+    return norm(f.properties.name)===norm(prov.n)||norm(f.properties.name).startsWith(norm(prov.n).substring(0,5));
+  });
+}
+
+// PIP check — lng,lat sırası (GeoJSON convention)
+function pip(lng,lat,ring){
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const[xi,yi]=ring[i],[xj,yj]=ring[j];
+    if(((yi>lat)!==(yj>lat))&&(lng<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside;
+  }
+  return inside;
+}
+
+function mainRing(geom){
+  if(geom.type==='Polygon')return geom.coordinates[0];
+  return geom.coordinates.reduce((a,b)=>b[0].length>a[0].length?b:a)[0];
+}
+
+// İlçe/il poligonunun yüzölçümü (km²) — eşit alanlı yaklaşım (shoelace).
+// Boylam, enleme göre cos düzeltmesiyle km'ye çevrilir. Rastgelelik yoktur.
+function polyAreaKm2(geom){
+  const ring=mainRing(geom);
+  if(!ring||ring.length<4)return 0;
+  const lat0=ring.reduce((s,c)=>s+c[1],0)/ring.length;
+  const kx=111.320*Math.cos(lat0*Math.PI/180),ky=110.574;
+  let a=0;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const xi=ring[i][0]*kx,yi=ring[i][1]*ky;
+    const xj=ring[j][0]*kx,yj=ring[j][1]*ky;
+    a+=xj*yi-xi*yj;
+  }
+  return Math.abs(a)/2;
+}
+
+// Yumuşak (smooth) bölgesel ısı haritası loadDistricts() içinde canvas overlay
+// olarak çizilir. Bu fonksiyon yalnızca lejandın açılıp kapanmasını yönetir.
+function showBoundedHeat(feat,prov){
+  if(activeVL){try{MAP.removeLayer(activeVL)}catch(e){}}activeVL=null;
+  const lg=document.getElementById('mapLegend');
+  lg.style.display=(prov.u===0?'none':'block');
+}
+
+// Province boundary highlight
+function showBoundary(feat){
+  if(activePL){try{MAP.removeLayer(activePL)}catch(e){}}activePL=null;
+  if(!feat)return;
+  activePL=L.geoJSON(feat,{style:{fillColor:'transparent',color:'#e6a817',weight:2,dashArray:'5,4'}}).addTo(MAP);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// İL İÇİ BÖLGESEL ISI HARİTASI — NASA VIIRS Black Marble gece ışıkları
+// ════════════════════════════════════════════════════════════════════
+// VERİ KAYNAĞI: NASA GIBS · VIIRS Black Marble (Suomi NPP uydusu, DNB
+// sensörü, ~500m çözünürlük, 2016 yıllık kompozit). Bu veri, kırsal
+// elektrifikasyon araştırmalarında elektriklendirme oranını tahmin
+// etmek için dünya çapında kullanılan kanıtlanmış bir uydu gözlem
+// metodolojisidir (ör. Elvidge 2013, Min 2014, Falchetta 2019).
+//
+// YÖNTEM:
+//   1) İlin sınırını Web Mercator tile koordinatlarına çevir.
+//   2) Kapsayan VIIRS tile'larını NASA GIBS'ten paralel yükle.
+//   3) İl çokgenini canvas üzerinde maske olarak çiz.
+//   4) İçerideki her piksel için uydudan ölçülen parlaklığı oku;
+//      karanlık (255 − parlaklık) elektriksizlik göstergesidir.
+//   5) Karanlığı il içinde normalize et ve dört seviyeli paletle boya
+//      (Düşük → Orta → Yüksek → Çok Yüksek). Aydınlık şehir çekirdeği
+//      otomatik olarak boyasız kalır = elektrikli.
+//   6) Boyalı pikseller toplam alanı, ilin resmî elektriksiz toplamına
+//      (PAREA × u/100) ölçeklenir.
+//
+// GARANTİLER:
+//   • Veri gerçek uydu gözlemi (varsayım değil)
+//   • Math.random / RNG yok → aynı il aynı sonucu verir
+//   • Sınırın dışına taşma yok (canvas maskeleme)
+async function loadDistricts(prov,feat){
+  const dp=document.getElementById('distPanel');
+  if(prov.u===0){
+    dp.innerHTML='<div style="font-size:.62rem;color:var(--gr)">✅ Bu ilde elektriksiz kırsal alan yok</div>';
+    return;
+  }
+  if(distLG){try{MAP.removeLayer(distLG)}catch(e){}}distLG=null;
+  if(!feat||!feat.geometry){
+    dp.innerHTML='<div style="font-size:.62rem;color:var(--mu)">İl sınırı yüklenemedi.</div>';
+    return;
+  }
+  const ring=mainRing(feat.geometry);
+  if(!ring||ring.length<4){
+    dp.innerHTML='<div style="font-size:.62rem;color:var(--mu)">İl sınırı geçersiz.</div>';
+    return;
+  }
+  const areaOfficial=PAREA[prov.id]||8000;
+  const totalUne=areaOfficial*prov.u/100;
+
+  // İl bbox
+  let minLo=Infinity,maxLo=-Infinity,minLa=Infinity,maxLa=-Infinity;
+  for(const c of ring){
+    if(c[0]<minLo)minLo=c[0]; if(c[0]>maxLo)maxLo=c[0];
+    if(c[1]<minLa)minLa=c[1]; if(c[1]>maxLa)maxLa=c[1];
+  }
+
+  dp.innerHTML='<div style="font-size:.62rem;color:var(--mu)">⏳ NASA VIIRS gece ışıkları yükleniyor...</div>';
+
+  // Web Mercator tile koordinatları (Black Marble max zoom 8)
+  const zoom=8;
+  const lonToTx=lon=>(lon+180)/360*(1<<zoom);
+  const latToTy=lat=>{
+    const s=Math.sin(lat*Math.PI/180);
+    return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*(1<<zoom);
+  };
+  const txToLon=tx=>tx/(1<<zoom)*360-180;
+  const tyToLat=ty=>{
+    const n=Math.PI-2*Math.PI*ty/(1<<zoom);
+    return 180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n)));
+  };
+
+  const txMin=Math.floor(lonToTx(minLo));
+  const txMax=Math.ceil(lonToTx(maxLo));
+  const tyMin=Math.floor(latToTy(maxLa));
+  const tyMax=Math.ceil(latToTy(minLa));
+
+  const W=(txMax-txMin)*256;
+  const H=(tyMax-tyMin)*256;
+  if(W<=0||H<=0||W*H>4500000){
+    dp.innerHTML='<div style="font-size:.62rem;color:#e6a817">İl sınırı bbox bilgisi uygun değil.</div>';
+    return;
+  }
+
+  // VIIRS tile'larını paralel yükle
+  const srcCv=document.createElement('canvas');
+  srcCv.width=W;srcCv.height=H;
+  const srcCtx=srcCv.getContext('2d');
+
+  const loadTile=(tx,ty)=>new Promise((res,rej)=>{
+    const img=new Image();
+    img.crossOrigin='anonymous';
+    img.onload=()=>{srcCtx.drawImage(img,(tx-txMin)*256,(ty-tyMin)*256);res();};
+    img.onerror=()=>rej(new Error(`Tile ${zoom}/${ty}/${tx} yüklenemedi`));
+    img.src=`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/${zoom}/${ty}/${tx}.png`;
+  });
+
+  const promises=[];
+  for(let ty=tyMin;ty<tyMax;ty++){
+    for(let tx=txMin;tx<txMax;tx++){
+      promises.push(loadTile(tx,ty));
+    }
+  }
+
+  let srcData;
+  try{
+    await Promise.all(promises);
+    srcData=srcCtx.getImageData(0,0,W,H).data;
+  }catch(e){
+    dp.innerHTML=`<div style="font-size:.62rem;color:#f85149">⚠ NASA VIIRS verisi yüklenemedi.<br><span style="color:var(--mu)">Sebep: ${e.message}.</span><br>İnternet bağlantınızı kontrol edin.</div>`;
+    return;
+  }
+
+  // İl çokgen maskesi
+  const mk=document.createElement('canvas');
+  mk.width=W;mk.height=H;
+  const mctx=mk.getContext('2d');
+  mctx.fillStyle='#fff';
+  const pxX=lon=>(lonToTx(lon)-txMin)*256;
+  const pxY=lat=>(latToTy(lat)-tyMin)*256;
+  mctx.beginPath();
+  mctx.moveTo(pxX(ring[0][0]),pxY(ring[0][1]));
+  for(let i=1;i<ring.length;i++)mctx.lineTo(pxX(ring[i][0]),pxY(ring[i][1]));
+  mctx.closePath();mctx.fill();
+  const mData=mctx.getImageData(0,0,W,H).data;
+
+  // Uydu parlaklığını oku → karanlık (elektriksizlik) skoru hesapla
+  // ÖNEMLI: il içinde değil, GERÇEK PARLAKLIĞA göre eşik uygulanır.
+  // Top-%u en karanlık piksel boyanır (ilin resmî elektriksiz oranı).
+  // Böylece Konya gibi parlak iller az boyalı, Hakkari gibi karanlık
+  // iller geniş boyalı çıkar — yani gerçek elektrifikasyon örüntüsü.
+  const darkArr=new Float32Array(W*H);
+  const insideDarks=[];
+  for(let i=0;i<W*H;i++){
+    if(mData[i*4+3]===0)continue;
+    const p=i*4;
+    const brightness=(srcData[p]+srcData[p+1]+srcData[p+2])/3;
+    const dark=255-brightness;
+    darkArr[i]=dark;
+    insideDarks.push(dark);
+  }
+  if(!insideDarks.length){
+    dp.innerHTML='<div style="font-size:.62rem;color:var(--mu)">İl sınırı boş.</div>';
+    return;
+  }
+  // Top-%u eşiği: insideDarks azalan sıralandığında, u/100 oranındaki indekse karşılık gelen değer
+  insideDarks.sort((a,b)=>b-a); // azalan (karanlıktan açığa)
+  const cutIdx=Math.max(1,Math.min(insideDarks.length-1,Math.floor(insideDarks.length*(prov.u/100))));
+  const threshold=insideDarks[cutIdx]; // bu değerin üstündeki pikseller boyanır
+  const maxDark=insideDarks[0]; // en karanlık
+  const range=Math.max(maxDark-threshold,1e-6);
+  // Yumuşak kenar bandı (eşik geçişinde alpha fade-in)
+  const softBand=Math.max(2,range*0.15);
+  const fadeStart=threshold-softBand;
+
+  // 4-seviyeli muted palet — boyalı bölge içinde Düşük → Çok Yüksek
+  function getColor(d){
+    if(d<fadeStart)return null;
+    let tInt,tEdge;
+    if(d>=threshold){
+      tInt=Math.min(1,(d-threshold)/range);
+      tEdge=1;
+    } else {
+      tInt=0;
+      tEdge=(d-fadeStart)/softBand;
+    }
+    let R,G,B,A;
+    if(tInt<0.33){
+      const k=tInt/0.33;
+      R=240+(224-240)*k; G=214+(144-214)*k; B=138+(64-138)*k; A=0.32+(0.50-0.32)*k;
+    } else if(tInt<0.66){
+      const k=(tInt-0.33)/0.33;
+      R=224+(194-224)*k; G=144+(90-144)*k; B=64+(48-64)*k; A=0.50+(0.66-0.50)*k;
+    } else {
+      const k=(tInt-0.66)/0.34;
+      R=194+(142-194)*k; G=90+(40-90)*k; B=48+(32-48)*k; A=0.66+(0.80-0.66)*k;
+    }
+    return {R:Math.round(R),G:Math.round(G),B:Math.round(B),A:A*tEdge};
+  }
+
+  // Çıktı kanvas
+  const cv=document.createElement('canvas');
+  cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  const img=ctx.createImageData(W,H);
+  const data=img.data;
+  for(let i=0;i<W*H;i++){
+    if(mData[i*4+3]===0)continue;
+    const c=getColor(darkArr[i]);
+    if(!c)continue;
+    const p=i*4;
+    data[p]=c.R;data[p+1]=c.G;data[p+2]=c.B;data[p+3]=Math.round(c.A*255);
+  }
+  ctx.putImageData(img,0,0);
+
+  // Hafif blur + maskeyi yeniden uygula
+  const tmp=document.createElement('canvas');
+  tmp.width=W;tmp.height=H;
+  tmp.getContext('2d').putImageData(img,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.filter='blur(1.5px)';
+  ctx.drawImage(tmp,0,0);
+  ctx.filter='none';
+  ctx.globalCompositeOperation='destination-in';
+  ctx.drawImage(mk,0,0);
+  ctx.globalCompositeOperation='source-over';
+
+  // Leaflet image overlay
+  const url=cv.toDataURL();
+  const bounds=[[tyToLat(tyMax),txToLon(txMin)],[tyToLat(tyMin),txToLon(txMax)]];
+  distLG=L.imageOverlay(url,bounds,{opacity:0.92,interactive:false});
+  distLG.addTo(MAP);
+  if(activePL)activePL.bringToFront();
+
+  // Tablo — yön bölgelerine göre boyalı (>= threshold) piksel sayım dağılımı
+  const cLa=prov.la,cLo=prov.lo;
+  const dirNames=['Kuzey','Kuzeydoğu','Doğu','Güneydoğu','Güney','Güneybatı','Batı','Kuzeybatı'];
+  const byDir={};
+  dirNames.forEach(d=>byDir[d]={n:0});
+  let coloredN=0,electN=0;
+  for(let y=0;y<H;y++){
+    for(let x=0;x<W;x++){
+      const idx=y*W+x;
+      if(mData[idx*4+3]===0)continue;
+      if(darkArr[idx]<threshold){electN++;continue;}
+      coloredN++;
+      const lat=tyToLat(y/256+tyMin);
+      const lon=txToLon(x/256+txMin);
+      const ang=((Math.atan2(lon-cLo,lat-cLa)*180/Math.PI)+360)%360;
+      const dir=dirNames[Math.round(ang/45)%8];
+      byDir[dir].n++;
+    }
+  }
+  // Toplam elektriksiz alanı yön gruplarına piksel oranında paylaştır
+  const rows=[];
+  if(electN>0){
+    const electKm2=Math.round(areaOfficial-totalUne);
+    rows.push({name:'Boyasız',fullName:`${prov.n} – Aydınlık alanlar (elektrikli)`,une:electKm2,electrified:true});
+  }
+  dirNames.forEach(d=>{
+    const v=byDir[d];
+    if(v.n===0)return;
+    rows.push({name:d,fullName:`${prov.n} – ${d}`,une:coloredN>0?Math.round(totalUne*v.n/coloredN):0});
+  });
+  // Boyasız önce, sonra elektriksiz alana göre azalan
+  rows.sort((a,b)=>{
+    if(a.electrified&&!b.electrified)return -1;
+    if(b.electrified&&!a.electrified)return 1;
+    return b.une-a.une;
+  });
+  renderDistTable(dp,rows,prov,totalUne,'NASA VIIRS Black Marble · en karanlık %u kadarı');
+}
+
+function buildGeom(){return null;} // (Overpass kullanılmıyor; uyumluluk için boş stub)
+
+function renderDistTable(dp,rows,prov,totalUne,src){
+  dp.innerHTML=`
+    <div style="font-size:.58rem;color:var(--mu);margin-bottom:4px;display:flex;justify-content:space-between">
+      <b style="color:var(--acc)">Elektriksiz Bölgeler — Yön Dağılımı (${prov.n})</b>
+      <span style="color:var(--sub)">${src}</span>
+    </div>
+    <table class="dt">
+      <thead><tr><th>Bölge (İl – Yön)</th><th>Elektriksiz km²</th><th>İl payı</th></tr></thead>
+      <tbody>${rows.map(r=>{
+        if(r.electrified){
+          return`<tr style="opacity:0.6"><td style="font-size:.58rem;font-style:italic">${r.fullName}</td><td style="color:var(--gr)">${r.une.toLocaleString()} km² elektrikli</td><td style="color:var(--mu)">~%${100-prov.u}</td></tr>`;
+        }
+        if(r.merkez){
+          return`<tr style="opacity:0.6"><td style="font-size:.58rem;font-style:italic">${r.fullName}</td><td style="color:var(--gr)">~0</td><td style="color:var(--mu)">—</td></tr>`;
+        }
+        const pct=totalUne>0?Math.round(r.une/totalUne*100):0;
+        const c=pct>=22?'#8e2820':pct>=14?'#c25a30':pct>=7?'#e09040':'#c5a76a';
+        return`<tr><td style="font-size:.58rem"><b>${r.fullName}</b></td><td style="color:${c};font-weight:600">${r.une.toLocaleString()}</td><td style="color:${c}">${pct}%</td></tr>`;
+      }).join('')}</tbody>
+    </table>
+    <div style="font-size:.56rem;color:var(--sub);margin-top:4px">İl, NASA VIIRS gece ışıkları uydu verisinin en karanlık %${prov.u} pikselleri boyanır (= ilin resmî elektriksiz oranı). Geri kalan ${100-prov.u}% alan aydınlık → elektrikli kabul edilir. Boyalı bölge içinde 4 yoğunluk seviyesi (Düşük → Çok Yüksek) gerçek karanlık derinliğine göre dağıtılır. Yöntem deterministiktir, rastgelelik içermez.</div>`;
+}
+
+// Province card update
+function updCard(){
+  const p=SEL;
+  document.getElementById('pName').textContent=p.n;
+  document.getElementById('pDet').innerHTML=`
+    <div class="pi">İklim <span>${p.cl}</span></div>
+    <div class="pi">Rakım <span>~${p.el} m</span></div>
+    <div class="pi">GHI (NASA) <span>${p.ghi} kWh/m²/yıl</span></div>
+    <div class="pi">Rüzgar (ERA5) <span>${p.w} m/s</span></div>
+    <div class="pi">Arazi <span>${['','Düz','Engebeli','Dağlık'][p.t]}</span></div>
+    <div class="pi">Panel ihtiyacı <span>${kwpH(p.ghi).toFixed(2)} kWp/hane</span></div>`;
+  document.getElementById('uneDiv').innerHTML=p.u>0
+    ?`<div class="une"><div class="une-n">%${p.u}</div><div class="une-t">kırsal hanede şebeke elektriği yok · il sınırı içi gösterilmektedir</div></div>`
+    :`<div style="font-size:.63rem;color:var(--gr);padding:5px 10px;border-top:1px solid var(--bd)">✅ Tüm kırsal hanelere şebeke ulaşmış</div>`;
+}
+
+async function selProv(p){
+  SEL=p;buildMk();updCard();
+  MAP.flyTo([p.la,p.lo],8,{duration:1.0});
+  document.getElementById('mapLegend').style.display='none';
+  const feat=findFeat(p);
+  showBoundary(feat);
+  if(feat)showBoundedHeat(feat,p);
+  else{if(activeVL){try{MAP.removeLayer(activeVL)}catch(e){}}activeVL=null;}
+  loadDistricts(p,feat);
+  chkWind();render();
+}
+
+// Source/Sys/Inv
+const SD={
+  solar:'GHI\'ye göre boyutlandırılır. Off-Grid: batarya degradasyonu (%2.5/yıl, yr1-9) + yr10 yenileme. On-Grid: fazla üretim şebekeye satılır.',
+  wind:'[FIX] CF<%15 → fizibil değil. Tam sayı türbin (Math.ceil). Fazla kapasite On-Grid\'de satılır.',
+  grid:'%60 USD malzeme + %40 TL işçilik. Kur artışı şebekeyi de etkiler. Tüketim artışı şebeke kapasite aşımını öne çeker.'
+};
+
+function setSrc(src,btn){
+  SRC=src;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
+  document.getElementById('sdesc').textContent=SD[src];
+  document.getElementById('rd_dist').style.display=src==='grid'?'block':'none';
+  document.getElementById('sysRow').style.display=src==='grid'?'none':'flex';
+  chkWind();render();
+}
+
+function setSys(sys,btn){
+  SYS=sys;document.querySelectorAll('.mt:not(#invBtn)').forEach(t=>{t.classList.remove('g','b2');});
+  btn.classList.add(sys==='offgrid'?'g':'b2');
+  const yr=document.getElementById('yekRow');
+  if(sys==='offgrid'){yr.classList.add('ydis');document.getElementById('yek').checked=false;}
+  else yr.classList.remove('ydis');
+  render();
+}
+
+function togInv(){
+  INV=INV==='kamu'?'ozel':'kamu';
+  const btn=document.getElementById('invBtn');
+  btn.textContent=INV==='kamu'?'🏛 Kamu':'🏗 Özel';
+  btn.style.color=INV==='kamu'?'var(--mu)':'var(--tl)';
+  render();
+}
+
+function chkWind(){
+  const wchk=checkWindFeasible(SEL);
+  document.getElementById('wWarn').innerHTML=SRC==='wind'&&!wchk.ok
+    ?`<div class="warn">⚠ ${wchk.reason}</div>`:'';
+  document.getElementById('gNote').innerHTML=SRC==='grid'
+    ?`<div class="note">💡 Kur artışı şebekeyi de etkiler (%60 USD). Tüketim artışı trafo kapasite aşımını öne çeker.</div>`:'';
+}
+
+const IDM={hane:'v_h',egim:'v_e',dist:'v_d',price:'v_p',ptf:'v_ptf',kur:'v_k',enf:'v_enf',nuf:'v_n',cg:'v_cg',yil:'v_y'};
+function upd(k,v,u,s=false){
+  P[k]=parseFloat(v);const px=s&&P[k]>0?'+':'';
+  document.getElementById(IDM[k]).textContent=px+(k==='nuf'||k==='cg'?P[k].toFixed(1):v)+u;
+  render();
+}
+
+function fm(n){const a=Math.abs(n);if(a>=1e6)return(n/1e6).toFixed(2)+' M';if(a>=1e3)return(n/1e3).toFixed(0)+' B';return n.toFixed(0)}
+function fr(m){if(!m)return'>'+P.yil+'y';return m>=12?`${Math.floor(m/12)}y${m%12?' '+m%12+'ay':''}`.trim():m+'ay'}
+
+function drawChart(res){
+  const wrap=document.getElementById('cw'),cv=document.getElementById('nc');
+  const dpr=window.devicePixelRatio||1,W=wrap.clientWidth||700,H=wrap.clientHeight||155;
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+  const pd={l:68,r:14,t:12,b:25};
+  const gW=W-pd.l-pd.r,gH=H-pd.t-pd.b,data=res.years.map(y=>y.cum);
+  if(!data.length)return;
+  const minV=Math.min(-res.capex,...data)*1.06,maxV=Math.max(...data,0)*1.06,rng=maxV-minV||1;
+  const xp=i=>pd.l+(i/(Math.max(data.length-1,1)))*gW,yp=v=>pd.t+(1-(v-minV)/rng)*gH;
+  for(let k=0;k<=4;k++){
+    const yy=pd.t+(k/4)*gH,vv=maxV-(k/4)*rng;
+    ctx.strokeStyle='#21262d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pd.l,yy);ctx.lineTo(W-pd.r,yy);ctx.stroke();
+    ctx.fillStyle='#484f58';ctx.font='9.5px Inter,sans-serif';ctx.textAlign='right';ctx.fillText(fm(vv)+'₺',pd.l-3,yy+3);
+  }
+  if(minV<0&&maxV>0){
+    const zy=yp(0);ctx.save();ctx.strokeStyle='rgba(230,168,23,0.4)';ctx.lineWidth=1;ctx.setLineDash([5,4]);
+    ctx.beginPath();ctx.moveTo(pd.l,zy);ctx.lineTo(W-pd.r,zy);ctx.stroke();ctx.restore();
+    ctx.fillStyle='rgba(230,168,23,0.75)';ctx.font='9.5px Inter,sans-serif';ctx.textAlign='left';ctx.fillText('kâra geçiş →',pd.l+4,zy-4);
+  }
+  const effSys=SRC==='grid'?'ongrid':SYS;
+  if(SRC==='solar'&&effSys==='offgrid'&&C.BATT_YEAR<=P.yil){
+    const bx=xp(C.BATT_YEAR-1);
+    ctx.save();ctx.strokeStyle='rgba(248,81,73,0.45)';ctx.lineWidth=1;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(bx,pd.t);ctx.lineTo(bx,H-pd.b);ctx.stroke();ctx.restore();
+    ctx.fillStyle='rgba(248,81,73,0.8)';ctx.font='8px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('🔋Y10',bx,pd.t+8);
+  }
+  if(SRC==='grid'&&res.uYr&&res.uYr<=P.yil){
+    const ux=xp(res.uYr-1);
+    ctx.save();ctx.strokeStyle='rgba(88,166,255,0.45)';ctx.lineWidth=1;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(ux,pd.t);ctx.lineTo(ux,H-pd.b);ctx.stroke();ctx.restore();
+    ctx.fillStyle='rgba(88,166,255,0.8)';ctx.font='8px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('⚡Upg',ux,pd.t+8);
+  }
+  const gr=ctx.createLinearGradient(0,pd.t,0,H-pd.b);
+  gr.addColorStop(0,'rgba(230,168,23,0.18)');gr.addColorStop(1,'rgba(230,168,23,0.02)');
+  ctx.beginPath();ctx.moveTo(xp(0),yp(data[0]));
+  data.forEach((v,i)=>ctx.lineTo(xp(i),yp(v)));
+  ctx.lineTo(xp(data.length-1),yp(minV));ctx.lineTo(xp(0),yp(minV));ctx.closePath();ctx.fillStyle=gr;ctx.fill();
+  ctx.beginPath();ctx.strokeStyle='#e6a817';ctx.lineWidth=2;ctx.lineJoin='round';
+  data.forEach((v,i)=>i===0?ctx.moveTo(xp(i),yp(v)):ctx.lineTo(xp(i),yp(v)));ctx.stroke();
+  const step=Math.ceil(data.length/8);
+  data.forEach((v,i)=>{
+    if(i%step!==0&&i!==data.length-1)return;
+    ctx.beginPath();ctx.arc(xp(i),yp(v),3,0,Math.PI*2);ctx.fillStyle=v>=0?'#3fb950':'#f85149';ctx.fill();
+    ctx.fillStyle='#8b949e';ctx.font='9.5px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('Y'+res.years[i].yr,xp(i),H-pd.b+10);
+  });
+}
+
+function getSc(){return[
+  {l:'Baz Senaryo',d:'—',uv:`${P.hane}h,${P.egim}°,${P.dist}km`,fp:p=>({...p}),gF:1},
+  {l:'Döviz Krizi',d:'Kur +%25',uv:`${(P.kur*1.25).toFixed(0)} ₺/$`,fp:p=>({...p,kur:p.kur*1.25}),gF:1},
+  {l:'Enflasyon Şoku',d:'Enfl. +20p',uv:`%${Math.min(P.enf+20,80)}`,fp:p=>({...p,enf:Math.min(p.enf+20,80)}),gF:1},
+  {l:'PTF Artışı',d:'PTF +2 TL',uv:`${((P.ptf||4.5)+2).toFixed(1)} ₺`,fp:p=>({...p,ptf:(p.ptf||4.5)+2}),gF:1},
+  {l:'Nüfus Patlaması',d:'+3%/yıl',uv:`+${(P.nuf+3).toFixed(1)}%`,fp:p=>({...p,nuf:p.nuf+3}),gF:1},
+  {l:'Tüketim Artışı',d:'Elekf. +3%',uv:`${(P.cg+3).toFixed(1)}%/yıl`,fp:p=>({...p,cg:(p.cg||2)+3}),gF:1},
+  {l:'Sarp Arazi',d:'Eğim +15°',uv:`${Math.min(P.egim+15,45)}°`,fp:p=>({...p,egim:Math.min(p.egim+15,45)}),gF:1},
+  {l:'Uzak Köy',d:'Mesafe ×2',uv:`${Math.min(P.dist*2,80)} km`,fp:p=>({...p,dist:Math.min(p.dist*2,80)}),gF:1},
+  {l:'Bulutlu Yıl',d:'GHI -%10',uv:`${Math.round(SEL.ghi*0.9)} kWh/m²`,fp:p=>p,gF:0.9},
+  {l:'YEKDEM',d:'Garanti',uv:'0.133$/kWh·10y',fp:p=>p,gF:1,yF:true},
+]}
+
+function buildSens(base){
+  const tb=document.getElementById('stb');tb.innerHTML='';
+  const yek=document.getElementById('yek').checked;
+  const effSys=SRC==='grid'?'ongrid':SYS;
+  getSc().forEach(sc=>{
+    const mp=sc.fp(P),mprov=sc.gF!==1?{...SEL,ghi:Math.round(SEL.ghi*sc.gF)}:SEL;
+    const yOn=(sc.yF&&effSys==='ongrid')?true:yek;
+    const r=simulate(SRC,mprov,mp,effSys,yOn,INV);
+    if(r.error){
+      tb.innerHTML+=`<tr><td><b>${sc.l}</b></td><td style="color:var(--mu);font-size:.6rem">${sc.d}</td>
+        <td style="color:var(--tl);font-size:.61rem">${sc.uv}</td>
+        <td colspan="4" style="color:var(--rd);font-size:.6rem">⚠ ${r.error}</td></tr>`;
+      return;
+    }
+    const cd=base.capex>0?Math.round((r.capex-base.capex)/base.capex*100):0;
+    const rd=(r.roi&&base.roi)?r.roi-base.roi:null;
+    const st=r.npv>0?(r.roi&&r.roi<=mp.yil*12?'✅ Kârlı':'⚠ Uzun'):'❌ Zararlı';
+    tb.innerHTML+=`<tr>
+      <td><b>${sc.l}</b></td>
+      <td style="color:var(--mu);font-size:.6rem">${sc.d}</td>
+      <td style="color:var(--tl);font-size:.61rem">${sc.uv}</td>
+      <td>${fm(r.capex)}₺ <span style="color:${cd>0?'#f85149':'#3fb950'};font-size:.58rem">${cd>=0?'+':''}${cd}%</span></td>
+      <td>${fr(r.roi)}${rd!==null?` <span style="color:${rd>0?'#f85149':rd<0?'#3fb950':'var(--mu)'};font-size:.58rem">${rd>0?'+':''}${rd}ay</span>`:''}</td>
+      <td class="${r.npv>=0?'pos':'neg'}">${r.npv>=0?'+':''}${fm(r.npv)}₺</td>
+      <td style="font-size:.66rem">${st}</td></tr>`;
+  });
+}
+
+function render(){
+  const yek=document.getElementById('yek')?.checked||false;
+  const effSys=SRC==='grid'?'ongrid':SYS;
+  const res=simulate(SRC,SEL,P,effSys,yek,INV);LAST=res;
+  if(res.error){
+    document.getElementById('k_c').textContent='—';
+    document.getElementById('k_r').textContent='—';
+    document.getElementById('k_n').textContent='Fizibil Değil';
+    document.getElementById('k_n').style.color='var(--rd)';
+    document.getElementById('k_v').textContent='—';
+    document.getElementById('k_pr').textContent='—';
+    document.getElementById('k_rec').textContent={solar:'☀️ Güneş',wind:'💨 Rüzgar',grid:'🔌 Şebeke'}[recommend(SEL,P,effSys,yek,INV)];
+    document.getElementById('recTxt').textContent=res.error;
+    buildSens({capex:0,roi:null,npv:-1e12,years:[]});return;
+  }
+  document.getElementById('k_c').textContent=fm(res.capex)+'₺';
+  document.getElementById('k_r').textContent=fr(res.roi);
+  const ne=document.getElementById('k_n');ne.style.color=res.npv>=0?'var(--gr)':'var(--rd)';
+  ne.textContent=(res.npv>=0?'+':'')+fm(res.npv)+'₺';
+  document.getElementById('k_v').textContent=fm(res.rev1)+'₺';
+  document.getElementById('k_pr').textContent=res.prod+' MWh';
+  document.getElementById('k_rec').textContent={solar:'☀️ Güneş',wind:'💨 Rüzgar',grid:'🔌 Şebeke'}[recommend(SEL,P,effSys,yek,INV)];
+  document.getElementById('recTxt').textContent=recReason(SEL,P,effSys,yek,INV);
+  setTimeout(()=>drawChart(res),20);buildSens(res);
+}
+
+function tip(el,txt){
+  const b=document.getElementById('tipEl');
+  if(b._s===el&&b.style.display==='block'){b.style.display='none';return}
+  const r=el.getBoundingClientRect();
+  b.textContent=txt;b.style.left=Math.max(10,r.left-238)+'px';b.style.top=r.top+'px';b.style.display='block';b._s=el;
+}
+document.addEventListener('click',e=>{if(!e.target.classList.contains('kh'))document.getElementById('tipEl').style.display='none'});
+
+function expCSV(){
+  if(!LAST)return;
+  const yek=document.getElementById('yek').checked,effSys=SRC==='grid'?'ongrid':SYS;
+  const BOM='\uFEFF';
+  const m=[['#Kırsal Enerji v11'],['İl',SEL.n],['GHI',SEL.ghi],['Rüzgar',SEL.w],
+    ['Kaynak',SRC],['Sistem',effSys],['Yatırımcı',INV],['YEKDEM',yek?'Açık':'Kapalı'],
+    ['Hane',P.hane],['Eğim',P.egim],['Mesafe',P.dist],['Fiyat',P.price],['PTF',P.ptf||4.5],
+    ['Kur0',P.kur],['Enflasyon',P.enf],['Nüfus',P.nuf],['TüketimArtış',P.cg||2],['Süre',P.yil],
+    ['CAPEX',LAST.capex],['GeriDönüş',fr(LAST.roi)],['NPV',LAST.npv],[''],
+    ['Yıl','Gelir','Bakım','EkMaliyet','İsk.Nakit','Küm.NPV']
+  ].map(r=>r.join(',')).join('\n');
+  const rows=LAST.years.map(y=>[y.yr,y.rev,y.maint,y.extra,y.disc,y.cum].join(',')).join('\n');
+  const blob=new Blob([BOM+m+'\n'+rows],{type:'text/csv;charset=utf-8'});
+  Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:`enerji_${SEL.n}_${SRC}.csv`}).click();
+}
+
+function expJSON(){
+  if(!LAST)return;
+  const yek=document.getElementById('yek').checked,effSys=SRC==='grid'?'ongrid':SYS;
+  const blob=new Blob([JSON.stringify({
+    meta:{il:SEL.n,lat:SEL.la,lon:SEL.lo,ghi:SEL.ghi,ruzgar:SEL.w,iklim:SEL.cl,
+      model:'v11:CF_filter,batt_deg,cg_slider,NaN_guard,deterministik_alan_orantili_dagitim,no_RNG',tarih:new Date().toISOString()},
+    girdiler:{enerji:SRC,sistem:effSys,yatirimci:INV,yekdem:yek,hane:P.hane,egim:P.egim,
+      mesafe:P.dist,fiyat:P.price,ptf:P.ptf||4.5,kur0:P.kur,enflasyon:P.enf,
+      nufus:P.nuf,tuketim_artis:P.cg||2,sure:P.yil},
+    ciktilar:{capex:LAST.capex,geri_donus:fr(LAST.roi),npv:LAST.npv,
+      yil1_gelir:LAST.rev1,uretim_mwh:LAST.prod,upgrade_yil:LAST.uYr||null},
+    yillik:LAST.years
+  },null,2)],{type:'application/json'});
+  Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:`enerji_${SEL.n}_${SRC}.json`}).click();
+}
+
+window.addEventListener('load',()=>{
+  initMap();
+  // Harita kabı yerleşimi tamamlandıktan sonra boyutu yeniden hesaplat:
+  // bu, kimi tarayıcılarda açılışta görülen "gri tile" sorununu giderir.
+  setTimeout(()=>{if(MAP)MAP.invalidateSize()},300);
+  loadProvGeo().then(async()=>{
+    const feat=findFeat(SEL);
+    showBoundary(feat);
+    if(feat)showBoundedHeat(feat,SEL);
+    loadDistricts(SEL,feat);
+  });
+  updCard();
+  document.getElementById('sdesc').textContent=SD.solar;
+  document.getElementById('rd_dist').style.display='none';
+  render();
+  window.addEventListener('resize',()=>{if(MAP)MAP.invalidateSize();if(LAST)drawChart(LAST)});
+});
+</script>
+</body>
+</html>

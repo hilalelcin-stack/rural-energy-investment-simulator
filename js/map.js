@@ -187,7 +187,7 @@ function buildChoro(){
       lyr.on('mouseover',()=>{if(chorActive())lyr.setStyle({weight:2,color:'#ffffff',opacity:0.9})});
       lyr.on('mouseout',()=>{if(choroLayer)choroLayer.resetStyle(lyr)});
       // Ölçüm aktifken il seçimi yok; olay haritaya kabarcıklanır → ölçüm noktası eklenir
-      lyr.on('click',()=>{if(MS.on)return;if(KES.ui)KES.ui.selProv(p)});
+      lyr.on('click',()=>{if(MS.on)return;lyr.closeTooltip();if(KES.ui)KES.ui.selProv(p)});
     }
   });
   choroKey='';paintChoro();
@@ -290,7 +290,7 @@ function buildMk(){
         border:${sel?'2.5px solid #fff':(dim?'1px solid rgba(255,255,255,0.45)':'1.5px solid rgba(255,255,255,0.6)')};
         box-shadow:${sel?'0 0 0 3px rgba(230,168,23,0.35),0 2px 8px rgba(0,0,0,0.5)':'0 1px 3px rgba(0,0,0,0.35)'};
         cursor:pointer"></div>`});
-    L.marker([p.la,p.lo],{icon,zIndexOffset:sel?1000:0}).on('click',()=>{if(!MS.on&&KES.ui)KES.ui.selProv(p)})
+    L.marker([p.la,p.lo],{icon,zIndexOffset:sel?1000:0}).on('click',function(){this.closeTooltip();if(!MS.on&&KES.ui)KES.ui.selProv(p)})
       .bindTooltip(t('mk.tt',{n:p.n,ghi:p.ghi,w:p.w,cl:p.cl}),{direction:'top',offset:[0,-10]})
       .addTo(MLG);
   });
@@ -698,8 +698,7 @@ function msAdd(ll){
   MS.layers.push(lbl);
   msEnd();
   const r=KES.ui?KES.ui.setDistKm(km):{d:Math.round(km),clamped:false};
-  const lines=[{key:'ms.res',vars:{km:km.toFixed(1),d:r.d}}];
-  if(r.clamped)lines.push({key:'ms.clamp',vars:{km:km.toFixed(1),d:r.d}});
+  const lines=[{key:r.clamped?'ms.clamp':'ms.res',vars:{km:km.toFixed(1),d:r.d}}];
   msSetStatus({lines,warn:r.clamped});
 }
 

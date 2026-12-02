@@ -1,0 +1,3791 @@
+{
+ "generated": "2026-12-02T17:46:59.322Z",
+ "source": "git dff918d:index.html (v11)",
+ "cases": [
+  {
+   "input": {
+    "id": 7,
+    "src": "solar",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 5304960,
+     "roi": 96,
+     "npv": 2065249,
+     "rev1": 1597050,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1597050,
+       "maint": 111404,
+       "extra": 0,
+       "disc": 982570,
+       "cum": -4322390
+      },
+      {
+       "yr": 2,
+       "rev": 2179973,
+       "maint": 155966,
+       "extra": 0,
+       "disc": 885337,
+       "cum": -3437053
+      },
+      {
+       "yr": 3,
+       "rev": 2975663,
+       "maint": 218352,
+       "extra": 0,
+       "disc": 797683,
+       "cum": -2639370
+      },
+      {
+       "yr": 4,
+       "rev": 4061781,
+       "maint": 305693,
+       "extra": 0,
+       "disc": 718668,
+       "cum": -1920702
+      },
+      {
+       "yr": 5,
+       "rev": 5544331,
+       "maint": 427970,
+       "extra": 0,
+       "disc": 647444,
+       "cum": -1273258
+      },
+      {
+       "yr": 6,
+       "rev": 7568011,
+       "maint": 599158,
+       "extra": 0,
+       "disc": 583244,
+       "cum": -690013
+      },
+      {
+       "yr": 7,
+       "rev": 10330335,
+       "maint": 838822,
+       "extra": 0,
+       "disc": 525379,
+       "cum": -164634
+      },
+      {
+       "yr": 8,
+       "rev": 14100908,
+       "maint": 1174350,
+       "extra": 0,
+       "disc": 473226,
+       "cum": 308592
+      },
+      {
+       "yr": 9,
+       "rev": 19247739,
+       "maint": 1644090,
+       "extra": 0,
+       "disc": 426223,
+       "cum": 734815
+      },
+      {
+       "yr": 10,
+       "rev": 26946835,
+       "maint": 2301727,
+       "extra": 39963017,
+       "disc": -245291,
+       "cum": 489524
+      },
+      {
+       "yr": 11,
+       "rev": 37725569,
+       "maint": 3222417,
+       "extra": 0,
+       "disc": 365417,
+       "cum": 854941
+      },
+      {
+       "yr": 12,
+       "rev": 52815796,
+       "maint": 4511384,
+       "extra": 0,
+       "disc": 338349,
+       "cum": 1193290
+      },
+      {
+       "yr": 13,
+       "rev": 73942115,
+       "maint": 6315938,
+       "extra": 0,
+       "disc": 313286,
+       "cum": 1506577
+      },
+      {
+       "yr": 14,
+       "rev": 103518961,
+       "maint": 8842313,
+       "extra": 0,
+       "disc": 290080,
+       "cum": 1796657
+      },
+      {
+       "yr": 15,
+       "rev": 144926545,
+       "maint": 12379238,
+       "extra": 0,
+       "disc": 268593,
+       "cum": 2065249
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 6.6 M₺ < güneş 5.3 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.8 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 5304960,
+    "prod": 180,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 7,
+    "src": "solar",
+    "sys": "ongrid",
+    "yek": true,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 5304960,
+     "roi": 84,
+     "npv": 4028515,
+     "rev1": 1638000,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1638000,
+       "maint": 111404,
+       "extra": 0,
+       "disc": 1009653,
+       "cum": -4295307
+      },
+      {
+       "yr": 2,
+       "rev": 2293200,
+       "maint": 155966,
+       "extra": 0,
+       "disc": 934864,
+       "cum": -3360442
+      },
+      {
+       "yr": 3,
+       "rev": 3210480,
+       "maint": 218352,
+       "extra": 0,
+       "disc": 865615,
+       "cum": -2494827
+      },
+      {
+       "yr": 4,
+       "rev": 4494672,
+       "maint": 305693,
+       "extra": 0,
+       "disc": 801495,
+       "cum": -1693332
+      },
+      {
+       "yr": 5,
+       "rev": 6292541,
+       "maint": 427970,
+       "extra": 0,
+       "disc": 742125,
+       "cum": -951207
+      },
+      {
+       "yr": 6,
+       "rev": 8809557,
+       "maint": 599158,
+       "extra": 0,
+       "disc": 687153,
+       "cum": -264054
+      },
+      {
+       "yr": 7,
+       "rev": 12333380,
+       "maint": 838822,
+       "extra": 0,
+       "disc": 636253,
+       "cum": 372199
+      },
+      {
+       "yr": 8,
+       "rev": 17266732,
+       "maint": 1174350,
+       "extra": 0,
+       "disc": 589123,
+       "cum": 961322
+      },
+      {
+       "yr": 9,
+       "rev": 24173425,
+       "maint": 1644090,
+       "extra": 0,
+       "disc": 545484,
+       "cum": 1506806
+      },
+      {
+       "yr": 10,
+       "rev": 33842795,
+       "maint": 2301727,
+       "extra": 0,
+       "disc": 505078,
+       "cum": 2011885
+      },
+      {
+       "yr": 11,
+       "rev": 47379912,
+       "maint": 3222417,
+       "extra": 0,
+       "disc": 467665,
+       "cum": 2479549
+      },
+      {
+       "yr": 12,
+       "rev": 66331877,
+       "maint": 4511384,
+       "extra": 0,
+       "disc": 433023,
+       "cum": 2912572
+      },
+      {
+       "yr": 13,
+       "rev": 92864628,
+       "maint": 6315938,
+       "extra": 0,
+       "disc": 400947,
+       "cum": 3313520
+      },
+      {
+       "yr": 14,
+       "rev": 130010480,
+       "maint": 8842313,
+       "extra": 0,
+       "disc": 371247,
+       "cum": 3684767
+      },
+      {
+       "yr": 15,
+       "rev": 182014672,
+       "maint": 12379238,
+       "extra": 0,
+       "disc": 343748,
+       "cum": 4028515
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Antalya'de 2.53 kWp/hane gerekli (GHI 1900). Şebeke 35 km uzak → hat 6.6 M₺ > güneş 5.3 M₺. Rüzgar hızı 3.8 m/s — minimum eşiğin (4 m/s) altında. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.8 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 5304960,
+    "prod": 180,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 17,
+    "src": "wind",
+    "sys": "ongrid",
+    "yek": true,
+    "inv": "ozel",
+    "p": {
+     "hane": 120,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 11999914,
+     "roi": 72,
+     "npv": 13448300,
+     "rev1": 4320345,
+     "prod": 513.7,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 4320345,
+       "maint": 419997,
+       "extra": 0,
+       "disc": 2579595,
+       "cum": -9420318
+      },
+      {
+       "yr": 2,
+       "rev": 6158500,
+       "maint": 587996,
+       "extra": 0,
+       "disc": 2436638,
+       "cum": -6983681
+      },
+      {
+       "yr": 3,
+       "rev": 8788996,
+       "maint": 823194,
+       "extra": 0,
+       "disc": 2304486,
+       "cum": -4679194
+      },
+      {
+       "yr": 4,
+       "rev": 12557191,
+       "maint": 1152472,
+       "extra": 0,
+       "disc": 2182114,
+       "cum": -2497080
+      },
+      {
+       "yr": 5,
+       "rev": 17956577,
+       "maint": 1613460,
+       "extra": 0,
+       "disc": 2068121,
+       "cum": -428959
+      },
+      {
+       "yr": 6,
+       "rev": 25139208,
+       "maint": 2258845,
+       "extra": 0,
+       "disc": 1914927,
+       "cum": 1485967
+      },
+      {
+       "yr": 7,
+       "rev": 35194891,
+       "maint": 3162382,
+       "extra": 0,
+       "disc": 1773080,
+       "cum": 3259048
+      },
+      {
+       "yr": 8,
+       "rev": 49272848,
+       "maint": 4427335,
+       "extra": 0,
+       "disc": 1641741,
+       "cum": 4900789
+      },
+      {
+       "yr": 9,
+       "rev": 68981987,
+       "maint": 6198269,
+       "extra": 0,
+       "disc": 1520131,
+       "cum": 6420919
+      },
+      {
+       "yr": 10,
+       "rev": 96574782,
+       "maint": 8677577,
+       "extra": 0,
+       "disc": 1407528,
+       "cum": 7828448
+      },
+      {
+       "yr": 11,
+       "rev": 135204695,
+       "maint": 12148608,
+       "extra": 0,
+       "disc": 1303267,
+       "cum": 9131715
+      },
+      {
+       "yr": 12,
+       "rev": 189286573,
+       "maint": 17008051,
+       "extra": 0,
+       "disc": 1206729,
+       "cum": 10338444
+      },
+      {
+       "yr": 13,
+       "rev": 265001202,
+       "maint": 23811272,
+       "extra": 0,
+       "disc": 1117341,
+       "cum": 11455785
+      },
+      {
+       "yr": 14,
+       "rev": 371001682,
+       "maint": 33335780,
+       "extra": 0,
+       "disc": 1034575,
+       "cum": 12490360
+      },
+      {
+       "yr": 15,
+       "rev": 519402355,
+       "maint": 46670093,
+       "extra": 0,
+       "disc": 957940,
+       "cum": 13448300
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "wind",
+    "why": "Rüzgar CF %29 — NPV 13.4 M₺ en yüksek. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": true
+    },
+    "capex": 11999913.6,
+    "prod": 513.6532291510142,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 17,
+    "src": "wind",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 10,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 2999978,
+     "roi": null,
+     "npv": -1097068,
+     "rev1": 339164,
+     "prod": 128.4,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 339164,
+       "maint": 104999,
+       "extra": 0,
+       "disc": 154871,
+       "cum": -2845107
+      },
+      {
+       "yr": 2,
+       "rev": 491591,
+       "maint": 146999,
+       "extra": 0,
+       "disc": 150731,
+       "cum": -2694376
+      },
+      {
+       "yr": 3,
+       "rev": 712523,
+       "maint": 205799,
+       "extra": 0,
+       "disc": 146594,
+       "cum": -2547782
+      },
+      {
+       "yr": 4,
+       "rev": 1032744,
+       "maint": 288118,
+       "extra": 0,
+       "disc": 142473,
+       "cum": -2405310
+      },
+      {
+       "yr": 5,
+       "rev": 1496880,
+       "maint": 403365,
+       "extra": 0,
+       "disc": 138378,
+       "cum": -2266932
+      },
+      {
+       "yr": 6,
+       "rev": 2169608,
+       "maint": 564711,
+       "extra": 0,
+       "disc": 134319,
+       "cum": -2132614
+      },
+      {
+       "yr": 7,
+       "rev": 3144674,
+       "maint": 790596,
+       "extra": 0,
+       "disc": 130304,
+       "cum": -2002309
+      },
+      {
+       "yr": 8,
+       "rev": 4557953,
+       "maint": 1106834,
+       "extra": 0,
+       "disc": 126341,
+       "cum": -1875968
+      },
+      {
+       "yr": 9,
+       "rev": 6606388,
+       "maint": 1549567,
+       "extra": 0,
+       "disc": 122437,
+       "cum": -1753531
+      },
+      {
+       "yr": 10,
+       "rev": 9575432,
+       "maint": 2169394,
+       "extra": 0,
+       "disc": 118595,
+       "cum": -1634936
+      },
+      {
+       "yr": 11,
+       "rev": 13878822,
+       "maint": 3037152,
+       "extra": 0,
+       "disc": 114822,
+       "cum": -1520114
+      },
+      {
+       "yr": 12,
+       "rev": 20116242,
+       "maint": 4252013,
+       "extra": 0,
+       "disc": 111121,
+       "cum": -1408992
+      },
+      {
+       "yr": 13,
+       "rev": 29156884,
+       "maint": 5952818,
+       "extra": 0,
+       "disc": 107496,
+       "cum": -1301497
+      },
+      {
+       "yr": 14,
+       "rev": 42260570,
+       "maint": 8333945,
+       "extra": 0,
+       "disc": 103948,
+       "cum": -1197549
+      },
+      {
+       "yr": 15,
+       "rev": 61253316,
+       "maint": 11667523,
+       "extra": 0,
+       "disc": 100480,
+       "cum": -1097068
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Çanakkale'de 2.96 kWp/hane gerekli (GHI 1620). Şebeke 35 km uzak → hat 6.6 M₺ > güneş 1.2 M₺. Off-Grid: batarya degradasyonu (%2.5/yıl) + 10. yıl yenileme dahil.",
+    "wind": {
+     "ok": true
+    },
+    "capex": 2999978.4,
+    "prod": 128.41330728775355,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 57,
+    "src": "wind",
+    "sys": "ongrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 80,
+     "enf": 80,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 12631488,
+     "roi": null,
+     "npv": -3306385,
+     "rev1": 2447713,
+     "prod": 219,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 2447713,
+       "maint": 568417,
+       "extra": 0,
+       "disc": 966716,
+       "cum": -11664772
+      },
+      {
+       "yr": 2,
+       "rev": 4447444,
+       "maint": 1023151,
+       "extra": 0,
+       "disc": 906105,
+       "cum": -10758667
+      },
+      {
+       "yr": 3,
+       "rev": 8082851,
+       "maint": 1841671,
+       "extra": 0,
+       "disc": 849529,
+       "cum": -9909139
+      },
+      {
+       "yr": 4,
+       "rev": 14693467,
+       "maint": 3315008,
+       "extra": 0,
+       "disc": 796707,
+       "cum": -9112432
+      },
+      {
+       "yr": 5,
+       "rev": 26717214,
+       "maint": 5967014,
+       "extra": 0,
+       "disc": 747379,
+       "cum": -8365053
+      },
+      {
+       "yr": 6,
+       "rev": 48416401,
+       "maint": 10740625,
+       "extra": 0,
+       "disc": 698047,
+       "cum": -7667006
+      },
+      {
+       "yr": 7,
+       "rev": 87149522,
+       "maint": 19333125,
+       "extra": 0,
+       "disc": 646340,
+       "cum": -7020666
+      },
+      {
+       "yr": 8,
+       "rev": 156869139,
+       "maint": 34799625,
+       "extra": 0,
+       "disc": 598463,
+       "cum": -6422203
+      },
+      {
+       "yr": 9,
+       "rev": 282364450,
+       "maint": 62639325,
+       "extra": 0,
+       "disc": 554132,
+       "cum": -5868071
+      },
+      {
+       "yr": 10,
+       "rev": 508256010,
+       "maint": 112750785,
+       "extra": 0,
+       "disc": 513085,
+       "cum": -5354986
+      },
+      {
+       "yr": 11,
+       "rev": 914860817,
+       "maint": 202951413,
+       "extra": 0,
+       "disc": 475079,
+       "cum": -4879907
+      },
+      {
+       "yr": 12,
+       "rev": 1646749471,
+       "maint": 365312543,
+       "extra": 0,
+       "disc": 439888,
+       "cum": -4440019
+      },
+      {
+       "yr": 13,
+       "rev": 2964149049,
+       "maint": 657562577,
+       "extra": 0,
+       "disc": 407304,
+       "cum": -4032715
+      },
+      {
+       "yr": 14,
+       "rev": 5335468288,
+       "maint": 1183612639,
+       "extra": 0,
+       "disc": 377133,
+       "cum": -3655582
+      },
+      {
+       "yr": 15,
+       "rev": 9603842918,
+       "maint": 2130502750,
+       "extra": 0,
+       "disc": 349197,
+       "cum": -3306385
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "wind",
+    "why": "Rüzgar CF %25 — NPV -3.3 M₺ en yüksek.",
+    "wind": {
+     "ok": true
+    },
+    "capex": 12631488,
+    "prod": 219,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 30,
+    "src": "wind",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 0,
+     "roi": null,
+     "npv": -1000000000000,
+     "rev1": 0,
+     "prod": 0,
+     "years": [],
+     "uYr": null,
+     "error": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 6.6 M₺ < güneş 6.0 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": null,
+    "prod": 0,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 30,
+    "src": "grid",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 80,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 25
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 14698447,
+     "roi": null,
+     "npv": -3319060,
+     "rev1": 1695821,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1695821,
+       "maint": 720224,
+       "extra": 0,
+       "disc": 645236,
+       "cum": -14053211
+      },
+      {
+       "yr": 2,
+       "rev": 2457957,
+       "maint": 1008313,
+       "extra": 0,
+       "disc": 634100,
+       "cum": -13419111
+      },
+      {
+       "yr": 3,
+       "rev": 3562613,
+       "maint": 1411639,
+       "extra": 0,
+       "disc": 622271,
+       "cum": -12796839
+      },
+      {
+       "yr": 4,
+       "rev": 5163722,
+       "maint": 1976294,
+       "extra": 0,
+       "disc": 609864,
+       "cum": -12186975
+      },
+      {
+       "yr": 5,
+       "rev": 7484402,
+       "maint": 2766812,
+       "extra": 0,
+       "disc": 596982,
+       "cum": -11589993
+      },
+      {
+       "yr": 6,
+       "rev": 10848042,
+       "maint": 3873537,
+       "extra": 0,
+       "disc": 583717,
+       "cum": -11006276
+      },
+      {
+       "yr": 7,
+       "rev": 15723369,
+       "maint": 5422952,
+       "extra": 14605488,
+       "disc": -238297,
+       "cum": -11244572
+      },
+      {
+       "yr": 8,
+       "rev": 22789766,
+       "maint": 7592133,
+       "extra": 0,
+       "disc": 556367,
+       "cum": -10688205
+      },
+      {
+       "yr": 9,
+       "rev": 33031942,
+       "maint": 10628986,
+       "extra": 0,
+       "disc": 542424,
+       "cum": -10145781
+      },
+      {
+       "yr": 10,
+       "rev": 47877158,
+       "maint": 14880580,
+       "extra": 0,
+       "disc": 528386,
+       "cum": -9617395
+      },
+      {
+       "yr": 11,
+       "rev": 69394110,
+       "maint": 20832812,
+       "extra": 0,
+       "disc": 514305,
+       "cum": -9103090
+      },
+      {
+       "yr": 12,
+       "rev": 100581210,
+       "maint": 29165937,
+       "extra": 0,
+       "disc": 500230,
+       "cum": -8602860
+      },
+      {
+       "yr": 13,
+       "rev": 145784418,
+       "maint": 40832311,
+       "extra": 0,
+       "disc": 486203,
+       "cum": -8116657
+      },
+      {
+       "yr": 14,
+       "rev": 211302851,
+       "maint": 57165236,
+       "extra": 0,
+       "disc": 472263,
+       "cum": -7644394
+      },
+      {
+       "yr": 15,
+       "rev": 306266579,
+       "maint": 80031330,
+       "extra": 0,
+       "disc": 458441,
+       "cum": -7185954
+      },
+      {
+       "yr": 16,
+       "rev": 443908905,
+       "maint": 112043862,
+       "extra": 0,
+       "disc": 444767,
+       "cum": -6741186
+      },
+      {
+       "yr": 17,
+       "rev": 643410444,
+       "maint": 156861407,
+       "extra": 0,
+       "disc": 431267,
+       "cum": -6309919
+      },
+      {
+       "yr": 18,
+       "rev": 932571966,
+       "maint": 219605970,
+       "extra": 0,
+       "disc": 417962,
+       "cum": -5891958
+      },
+      {
+       "yr": 19,
+       "rev": 1351688459,
+       "maint": 307448359,
+       "extra": 0,
+       "disc": 404871,
+       "cum": -5487087
+      },
+      {
+       "yr": 20,
+       "rev": 1959164287,
+       "maint": 430427702,
+       "extra": 0,
+       "disc": 392010,
+       "cum": -5095077
+      },
+      {
+       "yr": 21,
+       "rev": 2839651901,
+       "maint": 602598783,
+       "extra": 0,
+       "disc": 379392,
+       "cum": -4715685
+      },
+      {
+       "yr": 22,
+       "rev": 4115848258,
+       "maint": 843638296,
+       "extra": 0,
+       "disc": 367030,
+       "cum": -4348654
+      },
+      {
+       "yr": 23,
+       "rev": 5965592782,
+       "maint": 1181093615,
+       "extra": 0,
+       "disc": 354932,
+       "cum": -3993722
+      },
+      {
+       "yr": 24,
+       "rev": 8646649490,
+       "maint": 1653531061,
+       "extra": 0,
+       "disc": 343106,
+       "cum": -3650617
+      },
+      {
+       "yr": 25,
+       "rev": 12532626704,
+       "maint": 2314943485,
+       "extra": 0,
+       "disc": 331557,
+       "cum": -3319060
+      }
+     ],
+     "uYr": 7,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Hakkari'de 2.86 kWp/hane gerekli (GHI 1680). Şebeke 80 km uzak → hat 14.7 M₺ > güneş 6.0 M₺. Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında.",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 14698447.2,
+    "prod": 180,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 30,
+    "src": "solar",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "ozel",
+    "p": {
+     "hane": 300,
+     "egim": 45,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 53996914,
+     "roi": null,
+     "npv": -15295790,
+     "rev1": 9582300,
+     "prod": 1080,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 9582300,
+       "maint": 1133935,
+       "extra": 0,
+       "disc": 5587543,
+       "cum": -48409371
+      },
+      {
+       "yr": 2,
+       "rev": 13079839,
+       "maint": 1587509,
+       "extra": 0,
+       "disc": 5026949,
+       "cum": -43382422
+      },
+      {
+       "yr": 3,
+       "rev": 17853981,
+       "maint": 2222513,
+       "extra": 0,
+       "disc": 4522144,
+       "cum": -38860278
+      },
+      {
+       "yr": 4,
+       "rev": 24370684,
+       "maint": 3111518,
+       "extra": 0,
+       "disc": 4067608,
+       "cum": -34792670
+      },
+      {
+       "yr": 5,
+       "rev": 33265984,
+       "maint": 4356125,
+       "extra": 0,
+       "disc": 3658365,
+       "cum": -31134306
+      },
+      {
+       "yr": 6,
+       "rev": 45408068,
+       "maint": 6098576,
+       "extra": 0,
+       "disc": 3289930,
+       "cum": -27844375
+      },
+      {
+       "yr": 7,
+       "rev": 61982012,
+       "maint": 8538006,
+       "extra": 0,
+       "disc": 2958261,
+       "cum": -24886115
+      },
+      {
+       "yr": 8,
+       "rev": 84605447,
+       "maint": 11953208,
+       "extra": 0,
+       "disc": 2659712,
+       "cum": -22226402
+      },
+      {
+       "yr": 9,
+       "rev": 115486435,
+       "maint": 16734492,
+       "extra": 0,
+       "disc": 2391000,
+       "cum": -19835402
+      },
+      {
+       "yr": 10,
+       "rev": 161681009,
+       "maint": 23428288,
+       "extra": 406766423,
+       "disc": -4299803,
+       "cum": -24135205
+      },
+      {
+       "yr": 11,
+       "rev": 226353412,
+       "maint": 32799604,
+       "extra": 0,
+       "disc": 2049897,
+       "cum": -22085308
+      },
+      {
+       "yr": 12,
+       "rev": 316894777,
+       "maint": 45919445,
+       "extra": 0,
+       "disc": 1898053,
+       "cum": -20187256
+      },
+      {
+       "yr": 13,
+       "rev": 443652688,
+       "maint": 64287223,
+       "extra": 0,
+       "disc": 1757456,
+       "cum": -18429799
+      },
+      {
+       "yr": 14,
+       "rev": 621113763,
+       "maint": 90002112,
+       "extra": 0,
+       "disc": 1627274,
+       "cum": -16802525
+      },
+      {
+       "yr": 15,
+       "rev": 869559269,
+       "maint": 126002957,
+       "extra": 0,
+       "disc": 1506735,
+       "cum": -15295790
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 9.9 M₺ < güneş 54.0 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 53996914.28571428,
+    "prod": 1080,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 6,
+    "src": "grid",
+    "sys": "ongrid",
+    "yek": false,
+    "inv": "ozel",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 1,
+     "price": 3,
+     "ptf": 12,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 479964,
+     "roi": null,
+     "npv": -19050508,
+     "rev1": -2348060,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": -2348060,
+       "maint": 23518,
+       "extra": 0,
+       "disc": -1568504,
+       "cum": -2048468
+      },
+      {
+       "yr": 2,
+       "rev": -3403326,
+       "maint": 32926,
+       "extra": 0,
+       "disc": -1503077,
+       "cum": -3551546
+      },
+      {
+       "yr": 3,
+       "rev": -4932848,
+       "maint": 46096,
+       "extra": 0,
+       "disc": -1440396,
+       "cum": -4991942
+      },
+      {
+       "yr": 4,
+       "rev": -7149769,
+       "maint": 64534,
+       "extra": 0,
+       "disc": -1380344,
+       "cum": -6372285
+      },
+      {
+       "yr": 5,
+       "rev": -10363018,
+       "maint": 90348,
+       "extra": 0,
+       "disc": -1322809,
+       "cum": -7695094
+      },
+      {
+       "yr": 6,
+       "rev": -15020366,
+       "maint": 126487,
+       "extra": 0,
+       "disc": -1267686,
+       "cum": -8962780
+      },
+      {
+       "yr": 7,
+       "rev": -21770819,
+       "maint": 177081,
+       "extra": 14605488,
+       "disc": -2023322,
+       "cum": -10986103
+      },
+      {
+       "yr": 8,
+       "rev": -31555060,
+       "maint": 247914,
+       "extra": 0,
+       "disc": -1164269,
+       "cum": -12150372
+      },
+      {
+       "yr": 9,
+       "rev": -45736535,
+       "maint": 347080,
+       "extra": 0,
+       "disc": -1115785,
+       "cum": -13266157
+      },
+      {
+       "yr": 10,
+       "rev": -66291449,
+       "maint": 485911,
+       "extra": 0,
+       "disc": -1069329,
+       "cum": -14335486
+      },
+      {
+       "yr": 11,
+       "rev": -96084152,
+       "maint": 680276,
+       "extra": 0,
+       "disc": -1024816,
+       "cum": -15360302
+      },
+      {
+       "yr": 12,
+       "rev": -139266291,
+       "maint": 952386,
+       "extra": 0,
+       "disc": -982165,
+       "cum": -16342467
+      },
+      {
+       "yr": 13,
+       "rev": -201855348,
+       "maint": 1333341,
+       "extra": 0,
+       "disc": -941296,
+       "cum": -17283763
+      },
+      {
+       "yr": 14,
+       "rev": -292573179,
+       "maint": 1866677,
+       "extra": 0,
+       "disc": -902135,
+       "cum": -18185898
+      },
+      {
+       "yr": 15,
+       "rev": -424061417,
+       "maint": 2613348,
+       "extra": 0,
+       "disc": -864610,
+       "cum": -19050508
+      }
+     ],
+     "uYr": 7,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Ankara'de 2.79 kWp/hane gerekli (GHI 1720). Güneş NPV (-2.0 M₺) > şebeke (-19.1 M₺). Rüzgar hızı 3.9 m/s — minimum eşiğin (4 m/s) altında.",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.9 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 479964,
+    "prod": 180,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 6,
+    "src": "grid",
+    "sys": "ongrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 5,
+     "cg": 8,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 6599311,
+     "roi": 72,
+     "npv": 17609621,
+     "rev1": 1857492,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1857492,
+       "maint": 323366,
+       "extra": 0,
+       "disc": 1014633,
+       "cum": -5584678
+      },
+      {
+       "yr": 2,
+       "rev": 2948954,
+       "maint": 452713,
+       "extra": 739111,
+       "disc": 768600,
+       "cum": -4816078
+      },
+      {
+       "yr": 3,
+       "rev": 4681760,
+       "maint": 633798,
+       "extra": 0,
+       "disc": 1171065,
+       "cum": -3645012
+      },
+      {
+       "yr": 4,
+       "rev": 7432762,
+       "maint": 887317,
+       "extra": 0,
+       "disc": 1252368,
+       "cum": -2392644
+      },
+      {
+       "yr": 5,
+       "rev": 11800253,
+       "maint": 1242244,
+       "extra": 0,
+       "disc": 1336051,
+       "cum": -1056593
+      },
+      {
+       "yr": 6,
+       "rev": 18734081,
+       "maint": 1739141,
+       "extra": 0,
+       "disc": 1422358,
+       "cum": 365765
+      },
+      {
+       "yr": 7,
+       "rev": 29742228,
+       "maint": 2434798,
+       "extra": 0,
+       "disc": 1511535,
+       "cum": 1877300
+      },
+      {
+       "yr": 8,
+       "rev": 47218761,
+       "maint": 3408717,
+       "extra": 0,
+       "disc": 1603834,
+       "cum": 3481134
+      },
+      {
+       "yr": 9,
+       "rev": 74964504,
+       "maint": 4772204,
+       "extra": 0,
+       "disc": 1699509,
+       "cum": 5180642
+      },
+      {
+       "yr": 10,
+       "rev": 119013647,
+       "maint": 6681085,
+       "extra": 0,
+       "disc": 1798820,
+       "cum": 6979463
+      },
+      {
+       "yr": 11,
+       "rev": 188946066,
+       "maint": 9353519,
+       "extra": 0,
+       "disc": 1902035,
+       "cum": 8881498
+      },
+      {
+       "yr": 12,
+       "rev": 299970775,
+       "maint": 13094927,
+       "extra": 0,
+       "disc": 2009428,
+       "cum": 10890926
+      },
+      {
+       "yr": 13,
+       "rev": 476233602,
+       "maint": 18332898,
+       "extra": 0,
+       "disc": 2121280,
+       "cum": 13012206
+      },
+      {
+       "yr": 14,
+       "rev": 756068466,
+       "maint": 25666057,
+       "extra": 0,
+       "disc": 2237882,
+       "cum": 15250088
+      },
+      {
+       "yr": 15,
+       "rev": 1200334297,
+       "maint": 35932480,
+       "extra": 0,
+       "disc": 2359533,
+       "cum": 17609621
+      }
+     ],
+     "uYr": 2,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 6.6 M₺ < güneş 5.9 M₺. Uyarı: 2. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.9 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 6599311.2,
+    "prod": 180,
+    "upg": 2
+   }
+  },
+  {
+   "input": {
+    "id": 34,
+    "src": "solar",
+    "sys": "ongrid",
+    "yek": true,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 5
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 6631200,
+     "roi": null,
+     "npv": -2356876,
+     "rev1": 1638000,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1638000,
+       "maint": 139255,
+       "extra": 0,
+       "disc": 991233,
+       "cum": -5639967
+      },
+      {
+       "yr": 2,
+       "rev": 2293200,
+       "maint": 194957,
+       "extra": 0,
+       "disc": 917809,
+       "cum": -4722158
+      },
+      {
+       "yr": 3,
+       "rev": 3210480,
+       "maint": 272940,
+       "extra": 0,
+       "disc": 849823,
+       "cum": -3872335
+      },
+      {
+       "yr": 4,
+       "rev": 4494672,
+       "maint": 382116,
+       "extra": 0,
+       "disc": 786873,
+       "cum": -3085462
+      },
+      {
+       "yr": 5,
+       "rev": 6292541,
+       "maint": 534963,
+       "extra": 0,
+       "disc": 728586,
+       "cum": -2356876
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "İstanbul'de 3.16 kWp/hane gerekli (GHI 1520). Şebeke 35 km uzak → hat 6.6 M₺ > güneş 6.6 M₺. Rüzgar CF %10.4 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar CF %10.4 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
+    },
+    "capex": 6631199.999999999,
+    "prod": 180,
+    "upg": null
+   }
+  },
+  {
+   "input": {
+    "id": 63,
+    "src": "solar",
+    "sys": "ongrid",
+    "yek": true,
+    "inv": "ozel",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 20,
+     "enf": 5,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 2720492,
+     "roi": 36,
+     "npv": 6944808,
+     "rev1": 1228500,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1228500,
+       "maint": 42848,
+       "extra": 0,
+       "disc": 1045549,
+       "cum": -1674944
+      },
+      {
+       "yr": 2,
+       "rev": 1289925,
+       "maint": 44990,
+       "extra": 0,
+       "disc": 968101,
+       "cum": -706843
+      },
+      {
+       "yr": 3,
+       "rev": 1354421,
+       "maint": 47240,
+       "extra": 0,
+       "disc": 896390,
+       "cum": 189547
+      },
+      {
+       "yr": 4,
+       "rev": 1422142,
+       "maint": 49602,
+       "extra": 0,
+       "disc": 829990,
+       "cum": 1019537
+      },
+      {
+       "yr": 5,
+       "rev": 1493249,
+       "maint": 52082,
+       "extra": 0,
+       "disc": 768510,
+       "cum": 1788046
+      },
+      {
+       "yr": 6,
+       "rev": 1567912,
+       "maint": 54686,
+       "extra": 0,
+       "disc": 711583,
+       "cum": 2499629
+      },
+      {
+       "yr": 7,
+       "rev": 1646307,
+       "maint": 57420,
+       "extra": 0,
+       "disc": 658873,
+       "cum": 3158502
+      },
+      {
+       "yr": 8,
+       "rev": 1728623,
+       "maint": 60291,
+       "extra": 0,
+       "disc": 610068,
+       "cum": 3768570
+      },
+      {
+       "yr": 9,
+       "rev": 1815054,
+       "maint": 63306,
+       "extra": 0,
+       "disc": 564877,
+       "cum": 4333447
+      },
+      {
+       "yr": 10,
+       "rev": 1905807,
+       "maint": 66471,
+       "extra": 0,
+       "disc": 523035,
+       "cum": 4856482
+      },
+      {
+       "yr": 11,
+       "rev": 2001097,
+       "maint": 69794,
+       "extra": 0,
+       "disc": 484291,
+       "cum": 5340773
+      },
+      {
+       "yr": 12,
+       "rev": 2101152,
+       "maint": 73284,
+       "extra": 0,
+       "disc": 448418,
+       "cum": 5789191
+      },
+      {
+       "yr": 13,
+       "rev": 2206209,
+       "maint": 76948,
+       "extra": 0,
+       "disc": 415202,
+       "cum": 6204393
+      },
+      {
+       "yr": 14,
+       "rev": 2316520,
+       "maint": 80796,
+       "extra": 0,
+       "disc": 384446,
+       "cum": 6588839
+      },
+      {
+       "yr": 15,
+       "rev": 2432346,
+       "maint": 84836,
+       "extra": 0,
+       "disc": 355969,
+       "cum": 6944808
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Şanlıurfa'de 2.46 kWp/hane gerekli (GHI 1950). Şebeke 35 km uzak → hat 4.7 M₺ > güneş 2.7 M₺. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": true
+    },
+    "capex": 2720492.3076923075,
+    "prod": 180,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 63,
+    "src": "wind",
+    "sys": "ongrid",
+    "yek": true,
+    "inv": "ozel",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": -3,
+     "cg": 0,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 8999935,
+     "roi": null,
+     "npv": -305631,
+     "rev1": 1772463,
+     "prod": 218.4,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1772463,
+       "maint": 314998,
+       "extra": 0,
+       "disc": 963932,
+       "cum": -8036003
+      },
+      {
+       "yr": 2,
+       "rev": 2460882,
+       "maint": 440997,
+       "extra": 0,
+       "disc": 883534,
+       "cum": -7152469
+      },
+      {
+       "yr": 3,
+       "rev": 3416123,
+       "maint": 617396,
+       "extra": 0,
+       "disc": 809665,
+       "cum": -6342805
+      },
+      {
+       "yr": 4,
+       "rev": 4741420,
+       "maint": 864354,
+       "extra": 0,
+       "disc": 741816,
+       "cum": -5600989
+      },
+      {
+       "yr": 5,
+       "rev": 6579891,
+       "maint": 1210095,
+       "extra": 0,
+       "disc": 679515,
+       "cum": -4921474
+      },
+      {
+       "yr": 6,
+       "rev": 9129924,
+       "maint": 1694133,
+       "extra": 0,
+       "disc": 622324,
+       "cum": -4299151
+      },
+      {
+       "yr": 7,
+       "rev": 12666498,
+       "maint": 2371787,
+       "extra": 0,
+       "disc": 569838,
+       "cum": -3729312
+      },
+      {
+       "yr": 8,
+       "rev": 17570722,
+       "maint": 3320501,
+       "extra": 0,
+       "disc": 521684,
+       "cum": -3207629
+      },
+      {
+       "yr": 9,
+       "rev": 24370741,
+       "maint": 4648702,
+       "extra": 0,
+       "disc": 477514,
+       "cum": -2730115
+      },
+      {
+       "yr": 10,
+       "rev": 33798419,
+       "maint": 6508183,
+       "extra": 0,
+       "disc": 437008,
+       "cum": -2293107
+      },
+      {
+       "yr": 11,
+       "rev": 52875506,
+       "maint": 9111456,
+       "extra": 0,
+       "disc": 463498,
+       "cum": -1829609
+      },
+      {
+       "yr": 12,
+       "rev": 73838105,
+       "maint": 12756038,
+       "extra": 0,
+       "disc": 427851,
+       "cum": -1401759
+      },
+      {
+       "yr": 13,
+       "rev": 103113487,
+       "maint": 17858454,
+       "extra": 0,
+       "disc": 394954,
+       "cum": -1006804
+      },
+      {
+       "yr": 14,
+       "rev": 143998933,
+       "maint": 25001835,
+       "extra": 0,
+       "disc": 364595,
+       "cum": -642209
+      },
+      {
+       "yr": 15,
+       "rev": 201099921,
+       "maint": 35002569,
+       "extra": 0,
+       "disc": 336578,
+       "cum": -305631
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Şanlıurfa'de 2.46 kWp/hane gerekli (GHI 1950). Şebeke 35 km uzak → hat 6.6 M₺ > güneş 5.2 M₺. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": true
+    },
+    "capex": 8999935.2,
+    "prod": 218.35896018031553,
+    "upg": null
+   }
+  },
+  {
+   "input": {
+    "id": 53,
+    "src": "solar",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 15,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 25
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 7635927,
+     "roi": 48,
+     "npv": 14824578,
+     "rev1": 3685500,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 3685500,
+       "maint": 160354,
+       "extra": 0,
+       "disc": 2331445,
+       "cum": -5304482
+      },
+      {
+       "yr": 2,
+       "rev": 5030707,
+       "maint": 224496,
+       "extra": 0,
+       "disc": 2102322,
+       "cum": -3202160
+      },
+      {
+       "yr": 3,
+       "rev": 6866916,
+       "maint": 314295,
+       "extra": 0,
+       "disc": 1895657,
+       "cum": -1306503
+      },
+      {
+       "yr": 4,
+       "rev": 9373340,
+       "maint": 440013,
+       "extra": 0,
+       "disc": 1709252,
+       "cum": 402749
+      },
+      {
+       "yr": 5,
+       "rev": 12794609,
+       "maint": 616018,
+       "extra": 0,
+       "disc": 1541126,
+       "cum": 1943875
+      },
+      {
+       "yr": 6,
+       "rev": 17464641,
+       "maint": 862425,
+       "extra": 0,
+       "disc": 1389490,
+       "cum": 3333364
+      },
+      {
+       "yr": 7,
+       "rev": 23839235,
+       "maint": 1207395,
+       "extra": 0,
+       "disc": 1252730,
+       "cum": 4586094
+      },
+      {
+       "yr": 8,
+       "rev": 32540556,
+       "maint": 1690353,
+       "extra": 0,
+       "disc": 1129389,
+       "cum": 5715483
+      },
+      {
+       "yr": 9,
+       "rev": 44417860,
+       "maint": 2366494,
+       "extra": 0,
+       "disc": 1018155,
+       "cum": 6733639
+      },
+      {
+       "yr": 10,
+       "rev": 62185003,
+       "maint": 3313091,
+       "extra": 57522524,
+       "disc": 21608,
+       "cum": 6755247
+      },
+      {
+       "yr": 11,
+       "rev": 87059005,
+       "maint": 4638328,
+       "extra": 0,
+       "disc": 872904,
+       "cum": 7628151
+      },
+      {
+       "yr": 12,
+       "rev": 121882607,
+       "maint": 6493659,
+       "extra": 0,
+       "disc": 808244,
+       "cum": 8436395
+      },
+      {
+       "yr": 13,
+       "rev": 170635649,
+       "maint": 9091122,
+       "extra": 0,
+       "disc": 748374,
+       "cum": 9184770
+      },
+      {
+       "yr": 14,
+       "rev": 238889909,
+       "maint": 12727571,
+       "extra": 0,
+       "disc": 692939,
+       "cum": 9877709
+      },
+      {
+       "yr": 15,
+       "rev": 334445873,
+       "maint": 17818600,
+       "extra": 0,
+       "disc": 641610,
+       "cum": 10519320
+      },
+      {
+       "yr": 16,
+       "rev": 468224222,
+       "maint": 24946040,
+       "extra": 0,
+       "disc": 594084,
+       "cum": 11113403
+      },
+      {
+       "yr": 17,
+       "rev": 655513910,
+       "maint": 34924456,
+       "extra": 0,
+       "disc": 550078,
+       "cum": 11663481
+      },
+      {
+       "yr": 18,
+       "rev": 917719474,
+       "maint": 48894238,
+       "extra": 0,
+       "disc": 509331,
+       "cum": 12172812
+      },
+      {
+       "yr": 19,
+       "rev": 1284807264,
+       "maint": 68451934,
+       "extra": 0,
+       "disc": 471603,
+       "cum": 12644415
+      },
+      {
+       "yr": 20,
+       "rev": 1798730170,
+       "maint": 95832707,
+       "extra": 0,
+       "disc": 436669,
+       "cum": 13081084
+      },
+      {
+       "yr": 21,
+       "rev": 2518222237,
+       "maint": 134165790,
+       "extra": 0,
+       "disc": 404323,
+       "cum": 13485408
+      },
+      {
+       "yr": 22,
+       "rev": 3525511132,
+       "maint": 187832106,
+       "extra": 0,
+       "disc": 374374,
+       "cum": 13859781
+      },
+      {
+       "yr": 23,
+       "rev": 4935715585,
+       "maint": 262964948,
+       "extra": 0,
+       "disc": 346642,
+       "cum": 14206423
+      },
+      {
+       "yr": 24,
+       "rev": 6910001819,
+       "maint": 368150927,
+       "extra": 0,
+       "disc": 320965,
+       "cum": 14527388
+      },
+      {
+       "yr": 25,
+       "rev": 9674002547,
+       "maint": 515411298,
+       "extra": 0,
+       "disc": 297190,
+       "cum": 14824578
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 6.6 M₺ < güneş 7.6 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 7635927.272727272,
+    "prod": 180,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 35,
+    "src": "wind",
+    "sys": "ongrid",
+    "yek": false,
+    "inv": "ozel",
+    "p": {
+     "hane": 300,
+     "egim": 0,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 29999784,
+     "roi": 84,
+     "npv": 25364935,
+     "rev1": 10105521,
+     "prod": 1110.5,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 10105521,
+       "maint": 1049992,
+       "extra": 0,
+       "disc": 5989106,
+       "cum": -24010678
+      },
+      {
+       "yr": 2,
+       "rev": 14147730,
+       "maint": 1469989,
+       "extra": 0,
+       "disc": 5545469,
+       "cum": -18465209
+      },
+      {
+       "yr": 3,
+       "rev": 19806822,
+       "maint": 2057985,
+       "extra": 0,
+       "disc": 5134693,
+       "cum": -13330515
+      },
+      {
+       "yr": 4,
+       "rev": 27729550,
+       "maint": 2881179,
+       "extra": 0,
+       "disc": 4754346,
+       "cum": -8576170
+      },
+      {
+       "yr": 5,
+       "rev": 38821370,
+       "maint": 4033651,
+       "extra": 0,
+       "disc": 4402172,
+       "cum": -4173998
+      },
+      {
+       "yr": 6,
+       "rev": 54349919,
+       "maint": 5647111,
+       "extra": 0,
+       "disc": 4076085,
+       "cum": -97913
+      },
+      {
+       "yr": 7,
+       "rev": 76089886,
+       "maint": 7905956,
+       "extra": 0,
+       "disc": 3774153,
+       "cum": 3676240
+      },
+      {
+       "yr": 8,
+       "rev": 106525841,
+       "maint": 11068338,
+       "extra": 0,
+       "disc": 3494586,
+       "cum": 7170826
+      },
+      {
+       "yr": 9,
+       "rev": 149136177,
+       "maint": 15495674,
+       "extra": 0,
+       "disc": 3235728,
+       "cum": 10406554
+      },
+      {
+       "yr": 10,
+       "rev": 208790647,
+       "maint": 21693943,
+       "extra": 0,
+       "disc": 2996044,
+       "cum": 13402598
+      },
+      {
+       "yr": 11,
+       "rev": 292306906,
+       "maint": 30371520,
+       "extra": 0,
+       "disc": 2774115,
+       "cum": 16176714
+      },
+      {
+       "yr": 12,
+       "rev": 409229669,
+       "maint": 42520128,
+       "extra": 0,
+       "disc": 2568625,
+       "cum": 18745339
+      },
+      {
+       "yr": 13,
+       "rev": 572921537,
+       "maint": 59528179,
+       "extra": 0,
+       "disc": 2378357,
+       "cum": 21123695
+      },
+      {
+       "yr": 14,
+       "rev": 802090151,
+       "maint": 83339451,
+       "extra": 0,
+       "disc": 2202182,
+       "cum": 23325877
+      },
+      {
+       "yr": 15,
+       "rev": 1122926212,
+       "maint": 116675232,
+       "extra": 0,
+       "disc": 2039057,
+       "cum": 25364935
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "İzmir'de 2.74 kWp/hane gerekli (GHI 1750). Şebeke 35 km uzak → hat 5.5 M₺ > güneş 28.8 M₺.",
+    "wind": {
+     "ok": true
+    },
+    "capex": 29999784,
+    "prod": 1110.496841472577,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 25,
+    "src": "grid",
+    "sys": "offgrid",
+    "yek": true,
+    "inv": "ozel",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 60,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": -1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 11098831,
+     "roi": null,
+     "npv": -11245044,
+     "rev1": 506369,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 506369,
+       "maint": 543843,
+       "extra": 0,
+       "disc": -24784,
+       "cum": -11123616
+      },
+      {
+       "yr": 2,
+       "rev": 712248,
+       "maint": 761380,
+       "extra": 0,
+       "disc": -21491,
+       "cum": -11145107
+      },
+      {
+       "yr": 3,
+       "rev": 1001834,
+       "maint": 1065932,
+       "extra": 0,
+       "disc": -18543,
+       "cum": -11163650
+      },
+      {
+       "yr": 4,
+       "rev": 1409160,
+       "maint": 1492304,
+       "extra": 0,
+       "disc": -15908,
+       "cum": -11179558
+      },
+      {
+       "yr": 5,
+       "rev": 1982096,
+       "maint": 2089226,
+       "extra": 0,
+       "disc": -13557,
+       "cum": -11193115
+      },
+      {
+       "yr": 6,
+       "rev": 2787977,
+       "maint": 2924917,
+       "extra": 0,
+       "disc": -11461,
+       "cum": -11204576
+      },
+      {
+       "yr": 7,
+       "rev": 3921512,
+       "maint": 4094883,
+       "extra": 0,
+       "disc": -9597,
+       "cum": -11214172
+      },
+      {
+       "yr": 8,
+       "rev": 5515921,
+       "maint": 5732837,
+       "extra": 0,
+       "disc": -7941,
+       "cum": -11222113
+      },
+      {
+       "yr": 9,
+       "rev": 7758584,
+       "maint": 8025971,
+       "extra": 0,
+       "disc": -6474,
+       "cum": -11228588
+      },
+      {
+       "yr": 10,
+       "rev": 10913068,
+       "maint": 11236360,
+       "extra": 0,
+       "disc": -5177,
+       "cum": -11233764
+      },
+      {
+       "yr": 11,
+       "rev": 15350104,
+       "maint": 15730904,
+       "extra": 0,
+       "disc": -4033,
+       "cum": -11237797
+      },
+      {
+       "yr": 12,
+       "rev": 21591149,
+       "maint": 22023266,
+       "extra": 0,
+       "disc": -3027,
+       "cum": -11240824
+      },
+      {
+       "yr": 13,
+       "rev": 30369678,
+       "maint": 30832572,
+       "extra": 0,
+       "disc": -2144,
+       "cum": -11242969
+      },
+      {
+       "yr": 14,
+       "rev": 42717382,
+       "maint": 43165601,
+       "extra": 0,
+       "disc": -1373,
+       "cum": -11244342
+      },
+      {
+       "yr": 15,
+       "rev": 60085416,
+       "maint": 60431841,
+       "extra": 0,
+       "disc": -702,
+       "cum": -11245044
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Erzurum'de 3.16 kWp/hane gerekli (GHI 1520). Şebeke 60 km uzak → hat 11.1 M₺ > güneş 6.6 M₺. Rüzgar hızı 3.4 m/s — minimum eşiğin (4 m/s) altında. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.4 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 11098831.2,
+    "prod": 180,
+    "upg": null
+   }
+  },
+  {
+   "input": {
+    "id": 15,
+    "src": "solar",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 75,
+     "egim": 20,
+     "dist": 12,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 9201721,
+     "roi": 144,
+     "npv": 1543738,
+     "rev1": 2395575,
+     "prod": 270,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 2395575,
+       "maint": 193236,
+       "extra": 0,
+       "disc": 1456573,
+       "cum": -7745148
+      },
+      {
+       "yr": 2,
+       "rev": 3269960,
+       "maint": 270531,
+       "extra": 0,
+       "disc": 1312004,
+       "cum": -6433144
+      },
+      {
+       "yr": 3,
+       "rev": 4463495,
+       "maint": 378743,
+       "extra": 0,
+       "disc": 1181709,
+       "cum": -5251436
+      },
+      {
+       "yr": 4,
+       "rev": 6092671,
+       "maint": 530240,
+       "extra": 0,
+       "disc": 1064284,
+       "cum": -4187152
+      },
+      {
+       "yr": 5,
+       "rev": 8316496,
+       "maint": 742336,
+       "extra": 0,
+       "disc": 958463,
+       "cum": -3228689
+      },
+      {
+       "yr": 6,
+       "rev": 11352017,
+       "maint": 1039270,
+       "extra": 0,
+       "disc": 863105,
+       "cum": -2365584
+      },
+      {
+       "yr": 7,
+       "rev": 15495503,
+       "maint": 1454979,
+       "extra": 0,
+       "disc": 777179,
+       "cum": -1588405
+      },
+      {
+       "yr": 8,
+       "rev": 21151362,
+       "maint": 2036970,
+       "extra": 0,
+       "disc": 699755,
+       "cum": -888650
+      },
+      {
+       "yr": 9,
+       "rev": 28871609,
+       "maint": 2851758,
+       "extra": 0,
+       "disc": 629997,
+       "cum": -258653
+      },
+      {
+       "yr": 10,
+       "rev": 40420252,
+       "maint": 3992461,
+       "extra": 69317874,
+       "disc": -526680,
+       "cum": -785333
+      },
+      {
+       "yr": 11,
+       "rev": 56588353,
+       "maint": 5589446,
+       "extra": 0,
+       "disc": 540121,
+       "cum": -245212
+      },
+      {
+       "yr": 12,
+       "rev": 79223694,
+       "maint": 7825224,
+       "extra": 0,
+       "disc": 500112,
+       "cum": 254900
+      },
+      {
+       "yr": 13,
+       "rev": 110913172,
+       "maint": 10955313,
+       "extra": 0,
+       "disc": 463067,
+       "cum": 717967
+      },
+      {
+       "yr": 14,
+       "rev": 155278441,
+       "maint": 15337439,
+       "extra": 0,
+       "disc": 428766,
+       "cum": 1146733
+      },
+      {
+       "yr": 15,
+       "rev": 217389817,
+       "maint": 21472414,
+       "extra": 0,
+       "disc": 397005,
+       "cum": 1543738
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 2.7 M₺ < güneş 9.2 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar CF %10.4 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
+    },
+    "capex": 9201721.348314606,
+    "prod": 270,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 15,
+    "src": "grid",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 75,
+     "egim": 20,
+     "dist": 12,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 2664732,
+     "roi": 24,
+     "npv": 14815008,
+     "rev1": 2543732,
+     "prod": 270,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 2543732,
+       "maint": 130572,
+       "extra": 0,
+       "disc": 1596005,
+       "cum": -1068727
+      },
+      {
+       "yr": 2,
+       "rev": 3686936,
+       "maint": 182801,
+       "extra": 0,
+       "disc": 1532771,
+       "cum": 464044
+      },
+      {
+       "yr": 3,
+       "rev": 5343919,
+       "maint": 255921,
+       "extra": 0,
+       "disc": 1471945,
+       "cum": 1935989
+      },
+      {
+       "yr": 4,
+       "rev": 7745583,
+       "maint": 358289,
+       "extra": 0,
+       "disc": 1413443,
+       "cum": 3349432
+      },
+      {
+       "yr": 5,
+       "rev": 11226603,
+       "maint": 501605,
+       "extra": 0,
+       "disc": 1357183,
+       "cum": 4706615
+      },
+      {
+       "yr": 6,
+       "rev": 16272063,
+       "maint": 702247,
+       "extra": 0,
+       "disc": 1303085,
+       "cum": 6009700
+      },
+      {
+       "yr": 7,
+       "rev": 23585054,
+       "maint": 983146,
+       "extra": 14605488,
+       "disc": 442622,
+       "cum": 6452322
+      },
+      {
+       "yr": 8,
+       "rev": 34184648,
+       "maint": 1376404,
+       "extra": 0,
+       "disc": 1201071,
+       "cum": 7653393
+      },
+      {
+       "yr": 9,
+       "rev": 49547913,
+       "maint": 1926965,
+       "extra": 0,
+       "disc": 1153007,
+       "cum": 8806400
+      },
+      {
+       "yr": 10,
+       "rev": 71815736,
+       "maint": 2697752,
+       "extra": 0,
+       "disc": 1106810,
+       "cum": 9913210
+      },
+      {
+       "yr": 11,
+       "rev": 104091165,
+       "maint": 3776852,
+       "extra": 0,
+       "disc": 1062413,
+       "cum": 10975622
+      },
+      {
+       "yr": 12,
+       "rev": 150871816,
+       "maint": 5287593,
+       "extra": 0,
+       "disc": 1019748,
+       "cum": 11995370
+      },
+      {
+       "yr": 13,
+       "rev": 218676627,
+       "maint": 7402631,
+       "extra": 0,
+       "disc": 978752,
+       "cum": 12974122
+      },
+      {
+       "yr": 14,
+       "rev": 316954277,
+       "maint": 10363683,
+       "extra": 0,
+       "disc": 939364,
+       "cum": 13913486
+      },
+      {
+       "yr": 15,
+       "rev": 459399868,
+       "maint": 14509156,
+       "extra": 0,
+       "disc": 901522,
+       "cum": 14815008
+      }
+     ],
+     "uYr": 7,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 2.7 M₺ < güneş 9.2 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar CF %10.4 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
+    },
+    "capex": 2664732.2,
+    "prod": 270,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 10,
+    "src": "wind",
+    "sys": "ongrid",
+    "yek": true,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 55,
+     "enf": 60,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 13026222,
+     "roi": null,
+     "npv": -3876717,
+     "rev1": 2137693,
+     "prod": 218.4,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 2137693,
+       "maint": 521049,
+       "extra": 0,
+       "disc": 935558,
+       "cum": -12090664
+      },
+      {
+       "yr": 2,
+       "rev": 3456737,
+       "maint": 833678,
+       "extra": 0,
+       "disc": 878457,
+       "cum": -11212207
+      },
+      {
+       "yr": 3,
+       "rev": 5598124,
+       "maint": 1333885,
+       "extra": 0,
+       "disc": 826438,
+       "cum": -10385769
+      },
+      {
+       "yr": 4,
+       "rev": 9079460,
+       "maint": 2134216,
+       "extra": 0,
+       "disc": 778955,
+       "cum": -9606814
+      },
+      {
+       "yr": 5,
+       "rev": 14746971,
+       "maint": 3414746,
+       "extra": 0,
+       "disc": 735523,
+       "cum": -8871290
+      },
+      {
+       "yr": 6,
+       "rev": 23812460,
+       "maint": 5463594,
+       "extra": 0,
+       "disc": 689202,
+       "cum": -8182088
+      },
+      {
+       "yr": 7,
+       "rev": 38099937,
+       "maint": 8741750,
+       "extra": 0,
+       "disc": 638150,
+       "cum": -7543937
+      },
+      {
+       "yr": 8,
+       "rev": 60959899,
+       "maint": 13986799,
+       "extra": 0,
+       "disc": 590880,
+       "cum": -6953057
+      },
+      {
+       "yr": 9,
+       "rev": 97535838,
+       "maint": 22378879,
+       "extra": 0,
+       "disc": 547111,
+       "cum": -6405946
+      },
+      {
+       "yr": 10,
+       "rev": 156057340,
+       "maint": 35806206,
+       "extra": 0,
+       "disc": 506584,
+       "cum": -5899362
+      },
+      {
+       "yr": 11,
+       "rev": 249691744,
+       "maint": 57289930,
+       "extra": 0,
+       "disc": 469060,
+       "cum": -5430302
+      },
+      {
+       "yr": 12,
+       "rev": 399506791,
+       "maint": 91663888,
+       "extra": 0,
+       "disc": 434314,
+       "cum": -4995988
+      },
+      {
+       "yr": 13,
+       "rev": 639210866,
+       "maint": 146662221,
+       "extra": 0,
+       "disc": 402143,
+       "cum": -4593845
+      },
+      {
+       "yr": 14,
+       "rev": 1022737385,
+       "maint": 234659554,
+       "extra": 0,
+       "disc": 372355,
+       "cum": -4221490
+      },
+      {
+       "yr": 15,
+       "rev": 1636379816,
+       "maint": 375455287,
+       "extra": 0,
+       "disc": 344773,
+       "cum": -3876717
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Balıkesir'de 2.96 kWp/hane gerekli (GHI 1620). Şebeke 35 km uzak → hat 8.4 M₺ > güneş 9.0 M₺. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": true
+    },
+    "capex": 13026222,
+    "prod": 218.35896018031553,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 73,
+    "src": "solar",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 4.5,
+     "yil": 10
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 5662598,
+     "roi": 108,
+     "npv": 52747,
+     "rev1": 1597050,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1597050,
+       "maint": 118915,
+       "extra": 0,
+       "disc": 977603,
+       "cum": -4684995
+      },
+      {
+       "yr": 2,
+       "rev": 2179973,
+       "maint": 166480,
+       "extra": 0,
+       "disc": 880738,
+       "cum": -3804257
+      },
+      {
+       "yr": 3,
+       "rev": 2975663,
+       "maint": 233073,
+       "extra": 0,
+       "disc": 793425,
+       "cum": -3010833
+      },
+      {
+       "yr": 4,
+       "rev": 4061781,
+       "maint": 326302,
+       "extra": 0,
+       "disc": 714725,
+       "cum": -2296107
+      },
+      {
+       "yr": 5,
+       "rev": 5544331,
+       "maint": 456822,
+       "extra": 0,
+       "disc": 643793,
+       "cum": -1652315
+      },
+      {
+       "yr": 6,
+       "rev": 7568011,
+       "maint": 639551,
+       "extra": 0,
+       "disc": 579864,
+       "cum": -1072451
+      },
+      {
+       "yr": 7,
+       "rev": 10330335,
+       "maint": 895371,
+       "extra": 0,
+       "disc": 522249,
+       "cum": -550202
+      },
+      {
+       "yr": 8,
+       "rev": 14100908,
+       "maint": 1253520,
+       "extra": 0,
+       "disc": 470328,
+       "cum": -79874
+      },
+      {
+       "yr": 9,
+       "rev": 19247739,
+       "maint": 1754928,
+       "extra": 0,
+       "disc": 423539,
+       "cum": 343665
+      },
+      {
+       "yr": 10,
+       "rev": 26946835,
+       "maint": 2456899,
+       "extra": 42657153,
+       "disc": -290918,
+       "cum": 52747
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 6.6 M₺ < güneş 5.7 M₺. Uyarı: 4. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.4 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 5662597.752808989,
+    "prod": 180,
+    "upg": 4
+   }
+  },
+  {
+   "input": {
+    "id": 76,
+    "src": "wind",
+    "sys": "offgrid",
+    "yek": false,
+    "inv": "ozel",
+    "p": {
+     "hane": 200,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 0,
+     "roi": null,
+     "npv": -1000000000000,
+     "rev1": 0,
+     "prod": 0,
+     "years": [],
+     "uYr": null,
+     "error": "Rüzgar CF %11.1 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 6.6 M₺ < güneş 24.0 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar CF %11.1 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
+    },
+    "capex": null,
+    "prod": 0,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 42,
+    "src": "grid",
+    "sys": "ongrid",
+    "yek": true,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 15,
+     "ptf": 1,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 25
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 6599311,
+     "roi": 36,
+     "npv": 30925307,
+     "rev1": 3913434,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 3913434,
+       "maint": 323366,
+       "extra": 0,
+       "disc": 2374383,
+       "cum": -4224928
+      },
+      {
+       "yr": 2,
+       "rev": 5672210,
+       "maint": 452713,
+       "extra": 0,
+       "disc": 2283101,
+       "cum": -1941827
+      },
+      {
+       "yr": 3,
+       "rev": 8221414,
+       "maint": 633798,
+       "extra": 0,
+       "disc": 2195078,
+       "cum": 253251
+      },
+      {
+       "yr": 4,
+       "rev": 11916282,
+       "maint": 887317,
+       "extra": 0,
+       "disc": 2110219,
+       "cum": 2363470
+      },
+      {
+       "yr": 5,
+       "rev": 17271697,
+       "maint": 1242244,
+       "extra": 0,
+       "disc": 2028429,
+       "cum": 4391899
+      },
+      {
+       "yr": 6,
+       "rev": 25033943,
+       "maint": 1739141,
+       "extra": 0,
+       "disc": 1949612,
+       "cum": 6341511
+      },
+      {
+       "yr": 7,
+       "rev": 36284698,
+       "maint": 2434798,
+       "extra": 14605488,
+       "disc": 1065227,
+       "cum": 7406738
+      },
+      {
+       "yr": 8,
+       "rev": 52591767,
+       "maint": 3408717,
+       "extra": 0,
+       "disc": 1800533,
+       "cum": 9207271
+      },
+      {
+       "yr": 9,
+       "rev": 76227559,
+       "maint": 4772204,
+       "extra": 0,
+       "disc": 1730090,
+       "cum": 10937361
+      },
+      {
+       "yr": 10,
+       "rev": 110485748,
+       "maint": 6681085,
+       "extra": 0,
+       "disc": 1662260,
+       "cum": 12599621
+      },
+      {
+       "yr": 11,
+       "rev": 160140253,
+       "maint": 9353519,
+       "extra": 0,
+       "disc": 1596958,
+       "cum": 14196579
+      },
+      {
+       "yr": 12,
+       "rev": 232110486,
+       "maint": 13094927,
+       "extra": 0,
+       "disc": 1534099,
+       "cum": 15730678
+      },
+      {
+       "yr": 13,
+       "rev": 336425580,
+       "maint": 18332898,
+       "extra": 0,
+       "disc": 1473603,
+       "cum": 17204281
+      },
+      {
+       "yr": 14,
+       "rev": 487621965,
+       "maint": 25666057,
+       "extra": 0,
+       "disc": 1415388,
+       "cum": 18619669
+      },
+      {
+       "yr": 15,
+       "rev": 706769028,
+       "maint": 35932480,
+       "extra": 0,
+       "disc": 1359377,
+       "cum": 19979046
+      },
+      {
+       "yr": 16,
+       "rev": 1024405164,
+       "maint": 50305471,
+       "extra": 0,
+       "disc": 1305494,
+       "cum": 21284539
+      },
+      {
+       "yr": 17,
+       "rev": 1484793333,
+       "maint": 70427660,
+       "extra": 0,
+       "disc": 1253664,
+       "cum": 22538203
+      },
+      {
+       "yr": 18,
+       "rev": 2152089153,
+       "maint": 98598724,
+       "extra": 0,
+       "disc": 1203817,
+       "cum": 23742020
+      },
+      {
+       "yr": 19,
+       "rev": 3119281060,
+       "maint": 138038214,
+       "extra": 0,
+       "disc": 1155882,
+       "cum": 24897902
+      },
+      {
+       "yr": 20,
+       "rev": 4521148354,
+       "maint": 193253499,
+       "extra": 0,
+       "disc": 1109790,
+       "cum": 26007692
+      },
+      {
+       "yr": 21,
+       "rev": 6553042848,
+       "maint": 270554899,
+       "extra": 0,
+       "disc": 1065477,
+       "cum": 27073169
+      },
+      {
+       "yr": 22,
+       "rev": 9498111364,
+       "maint": 378776859,
+       "extra": 0,
+       "disc": 1022878,
+       "cum": 28096047
+      },
+      {
+       "yr": 23,
+       "rev": 13766752573,
+       "maint": 530287602,
+       "extra": 0,
+       "disc": 981931,
+       "cum": 29077977
+      },
+      {
+       "yr": 24,
+       "rev": 19953806515,
+       "maint": 742402643,
+       "extra": 0,
+       "disc": 942575,
+       "cum": 30020553
+      },
+      {
+       "yr": 25,
+       "rev": 28921446239,
+       "maint": 1039363700,
+       "extra": 0,
+       "disc": 904754,
+       "cum": 30925307
+      }
+     ],
+     "uYr": 7,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 6.6 M₺ < güneş 5.7 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil). YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar CF %11.1 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
+    },
+    "capex": 6599311.2,
+    "prod": 180,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 81,
+    "src": "solar",
+    "sys": "ongrid",
+    "yek": false,
+    "inv": "ozel",
+    "p": {
+     "hane": 50,
+     "egim": 5,
+     "dist": 35,
+     "price": 6.5,
+     "ptf": 4.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "cg": 2,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 5792772,
+     "roi": 96,
+     "npv": 3478071,
+     "rev1": 1638000,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1638000,
+       "maint": 121648,
+       "extra": 0,
+       "disc": 1002878,
+       "cum": -4789894
+      },
+      {
+       "yr": 2,
+       "rev": 2293200,
+       "maint": 170308,
+       "extra": 0,
+       "disc": 928591,
+       "cum": -3861303
+      },
+      {
+       "yr": 3,
+       "rev": 3210480,
+       "maint": 238431,
+       "extra": 0,
+       "disc": 859806,
+       "cum": -3001497
+      },
+      {
+       "yr": 4,
+       "rev": 4494672,
+       "maint": 333803,
+       "extra": 0,
+       "disc": 796117,
+       "cum": -2205380
+      },
+      {
+       "yr": 5,
+       "rev": 6292541,
+       "maint": 467324,
+       "extra": 0,
+       "disc": 737145,
+       "cum": -1468235
+      },
+      {
+       "yr": 6,
+       "rev": 8809557,
+       "maint": 654253,
+       "extra": 0,
+       "disc": 682542,
+       "cum": -785693
+      },
+      {
+       "yr": 7,
+       "rev": 12333380,
+       "maint": 915955,
+       "extra": 0,
+       "disc": 631983,
+       "cum": -153709
+      },
+      {
+       "yr": 8,
+       "rev": 17266732,
+       "maint": 1282337,
+       "extra": 0,
+       "disc": 585170,
+       "cum": 431461
+      },
+      {
+       "yr": 9,
+       "rev": 24173425,
+       "maint": 1795271,
+       "extra": 0,
+       "disc": 541824,
+       "cum": 973284
+      },
+      {
+       "yr": 10,
+       "rev": 33842795,
+       "maint": 2513380,
+       "extra": 0,
+       "disc": 501689,
+       "cum": 1474973
+      },
+      {
+       "yr": 11,
+       "rev": 47379912,
+       "maint": 3518731,
+       "extra": 0,
+       "disc": 464527,
+       "cum": 1939500
+      },
+      {
+       "yr": 12,
+       "rev": 66331877,
+       "maint": 4926224,
+       "extra": 0,
+       "disc": 430117,
+       "cum": 2369617
+      },
+      {
+       "yr": 13,
+       "rev": 92864628,
+       "maint": 6896714,
+       "extra": 0,
+       "disc": 398257,
+       "cum": 2767874
+      },
+      {
+       "yr": 14,
+       "rev": 130010480,
+       "maint": 9655399,
+       "extra": 0,
+       "disc": 368756,
+       "cum": 3136630
+      },
+      {
+       "yr": 15,
+       "rev": 182014672,
+       "maint": 13517559,
+       "extra": 0,
+       "disc": 341441,
+       "cum": 3478071
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "solar",
+    "why": "Düzce'de 3.31 kWp/hane gerekli (GHI 1450). Şebeke 35 km uzak → hat 5.5 M₺ > güneş 5.8 M₺. Rüzgar hızı 3.5 m/s — minimum eşiğin (4 m/s) altında.",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.5 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 5792772.413793104,
+    "prod": 180,
+    "upg": 7
+   }
+  },
+  {
+   "input": {
+    "id": 3,
+    "src": "solar",
+    "sys": "ongrid",
+    "yek": true,
+    "inv": "kamu",
+    "p": {
+     "hane": 50,
+     "egim": 15,
+     "dist": 35,
+     "price": 6.5,
+     "kur": 38,
+     "enf": 40,
+     "nuf": 1.5,
+     "yil": 15
+    }
+   },
+   "output": {
+    "sim": {
+     "capex": 5999657,
+     "roi": 96,
+     "npv": 3244624,
+     "rev1": 1638000,
+     "prod": 180,
+     "years": [
+      {
+       "yr": 1,
+       "rev": 1638000,
+       "maint": 125993,
+       "extra": 0,
+       "disc": 1000005,
+       "cum": -4999652
+      },
+      {
+       "yr": 2,
+       "rev": 2293200,
+       "maint": 176390,
+       "extra": 0,
+       "disc": 925930,
+       "cum": -4073722
+      },
+      {
+       "yr": 3,
+       "rev": 3210480,
+       "maint": 246946,
+       "extra": 0,
+       "disc": 857343,
+       "cum": -3216379
+      },
+      {
+       "yr": 4,
+       "rev": 4494672,
+       "maint": 345724,
+       "extra": 0,
+       "disc": 793836,
+       "cum": -2422543
+      },
+      {
+       "yr": 5,
+       "rev": 6292541,
+       "maint": 484014,
+       "extra": 0,
+       "disc": 735033,
+       "cum": -1687510
+      },
+      {
+       "yr": 6,
+       "rev": 8809557,
+       "maint": 677620,
+       "extra": 0,
+       "disc": 680586,
+       "cum": -1006923
+      },
+      {
+       "yr": 7,
+       "rev": 12333380,
+       "maint": 948667,
+       "extra": 0,
+       "disc": 630173,
+       "cum": -376751
+      },
+      {
+       "yr": 8,
+       "rev": 17266732,
+       "maint": 1328134,
+       "extra": 0,
+       "disc": 583493,
+       "cum": 206742
+      },
+      {
+       "yr": 9,
+       "rev": 24173425,
+       "maint": 1859388,
+       "extra": 0,
+       "disc": 540271,
+       "cum": 747014
+      },
+      {
+       "yr": 10,
+       "rev": 33842795,
+       "maint": 2603143,
+       "extra": 0,
+       "disc": 500251,
+       "cum": 1247265
+      },
+      {
+       "yr": 11,
+       "rev": 47379912,
+       "maint": 3644400,
+       "extra": 0,
+       "disc": 463196,
+       "cum": 1710461
+      },
+      {
+       "yr": 12,
+       "rev": 66331877,
+       "maint": 5102161,
+       "extra": 0,
+       "disc": 428885,
+       "cum": 2139346
+      },
+      {
+       "yr": 13,
+       "rev": 92864628,
+       "maint": 7143025,
+       "extra": 0,
+       "disc": 397116,
+       "cum": 2536462
+      },
+      {
+       "yr": 14,
+       "rev": 130010480,
+       "maint": 10000235,
+       "extra": 0,
+       "disc": 367700,
+       "cum": 2904161
+      },
+      {
+       "yr": 15,
+       "rev": 182014672,
+       "maint": 14000329,
+       "extra": 0,
+       "disc": 340463,
+       "cum": 3244624
+      }
+     ],
+     "uYr": null,
+     "error": null
+    },
+    "rec": "grid",
+    "why": "Hat maliyeti 6.6 M₺ < güneş 6.0 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil). YEKDEM aktif: ilk 10 yıl garantili fiyat.",
+    "wind": {
+     "ok": false,
+     "reason": "Rüzgar hızı 3.8 m/s — minimum eşiğin (4 m/s) altında."
+    },
+    "capex": 5999657.142857144,
+    "prod": 180,
+    "upg": 7
+   }
+  }
+ ],
+ "sweep": {
+  "count": 5832,
+  "sha256": "2f2d8d22efd695cceec63695200f49f9c51702bae4fa43f02df173fd6281d298"
+ }
+}

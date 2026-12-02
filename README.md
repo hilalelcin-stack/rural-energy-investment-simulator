@@ -8,7 +8,7 @@ A browser-based decision-support tool for rural electrification in all 81 provin
 
 ## Features
 
-- **Finance model**: CAPEX, 15-25 year discounted cash flow, NPV, payback, per-province recommendation with a plain-language reason, sensitivity scenarios, CSV/JSON export.
+- **Finance model**: CAPEX, 5-25 year discounted cash flow, NPV, payback, per-province recommendation with a plain-language reason, sensitivity scenarios, CSV/JSON export.
 - **81-province choropleth** with four colour modes (solar GHI, wind speed, unelectrified households %, recommended source) plus "off". The recommendation layer re-runs the model for every province when sliders change.
 - **On-map distance measurement**: click the village, then the nearest grid point; the haversine distance (rounded, clamped to 1-80 km) is written into the model's grid distance and the results update. Esc cancels.
 - **Base-map switcher**: Esri World Topo (default), Esri World Imagery, OpenStreetMap.
@@ -95,7 +95,7 @@ Türkiye'nin 81 ilinde kırsal elektriklendirme için tarayıcıda çalışan bi
 
 ## Özellikler
 
-- **Finans modeli**: CAPEX, 15-25 yıllık iskontolu nakit akışı, NPV, geri dönüş, gerekçeli kaynak önerisi, duyarlılık senaryoları, CSV/JSON dışa aktarım.
+- **Finans modeli**: CAPEX, 5-25 yıllık iskontolu nakit akışı, NPV, geri dönüş, gerekçeli kaynak önerisi, duyarlılık senaryoları, CSV/JSON dışa aktarım.
 - **81 il choropleth katmanı**, dört renklendirme (güneş GHI, rüzgar hızı, elektriksiz hane %, önerilen kaynak) ve "kapalı". Öneri katmanı, kaydırıcılar değişince her il için modeli yeniden çalıştırır.
 - **Haritada mesafe ölçme**: önce köy, sonra en yakın şebeke noktası tıklanır; haversine mesafesi (yuvarlanır, 1-80 km ile sınırlı) modelin şebeke mesafesine yazılır ve sonuçlar güncellenir. Esc ile iptal.
 - **Altlık seçici**: Esri World Topo (varsayılan), Esri World Imagery, OpenStreetMap.

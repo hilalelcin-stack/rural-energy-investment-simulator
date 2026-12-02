@@ -63,7 +63,7 @@ function findProvs(q){
 let MAP=null,MLG=null,layersCtl=null,choroCtl=null,toolsCtl=null,vLegendCtl=null;
 const BASE={};
 let GEO=null,IDX={},FEAT2PROV=new Map(),geoFailed=false;
-let choroLayer=null,choroMode='rec',choroKey='',choroTimer=null,recKey='',REC={};
+let choroLayer=null,choroMode='ghi',choroKey='',choroTimer=null,recKey='',REC={};
 let activePL=null,distLG=null,distReq=0,distState={kind:'msg',key:'dist.hint'};
 const MS={on:false,pts:[],layers:[],tmp:null,status:null};
 

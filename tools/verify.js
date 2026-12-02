@@ -13,6 +13,7 @@ let fail = 0;
 const ok = (c, msg) => { if (!c) { fail++; console.log('  ✗ ' + msg); } };
 
 // 1) baseline.json vakaları (JSON gidiş-dönüşü ile)
+// Not: recReason metni v12'de bilinçli düzeltildi (şebeke dalı NPV'ye göre); karşılaştırma sayısal çıktılar üzerinedir.
 const rt = o => JSON.parse(JSON.stringify(o));
 CASES.forEach((c, i) => {
   const got = rt(runCase(M, D.P81, c));

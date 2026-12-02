@@ -49,7 +49,6 @@ function runCase(M, P81, c){
   return {
     sim: M.simulate(c.src, prov, c.p, effSys, c.yek, c.inv),
     rec: M.recommend(prov, c.p, effSys, c.yek, c.inv),
-    why: M.recReason(prov, c.p, effSys, c.yek, c.inv),
     wind: M.checkWindFeasible(prov),
     capex: M.calcCAPEX(c.src, c.p, prov),
     prod: M.calcProd(c.src, c.p, prov),

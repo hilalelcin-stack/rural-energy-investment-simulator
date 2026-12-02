@@ -19,6 +19,7 @@ const MSG_TR={
   'rec.solar.far':'Şebeke {d} km uzak → hat {gc} > güneş {sc}.',
   'rec.solar.npv':'Güneş NPV ({snpv}) > şebeke ({gnpv}).',
   'rec.solar.off':'Off-Grid: batarya degradasyonu (%2.5/yıl) + 10. yıl yenileme dahil.',
+  'rec.grid.npv':'Şebeke NPV ({gnpv}) > güneş ({snpv}).',
   'rec.grid.cost':'Hat maliyeti {gc} < güneş {sc}.',
   'rec.grid.upg':'Uyarı: {y}. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).',
   'rec.wind':'Rüzgar CF %{cf} — NPV {wnpv} en yüksek.',
@@ -201,12 +202,13 @@ function recReason(prov,p,sys,yekOn,inv,tf){
   const pts=[];
   if(rec==='solar'){
     pts.push(T('rec.solar.kwp',{n:prov.n,kwp:kwpH(prov.ghi).toFixed(2),ghi:prov.ghi}));
-    if(p.dist>25)pts.push(T('rec.solar.far',{d:p.dist,gc:f(gr.capex),sc:f(sr.capex)}));
+    if(p.dist>25&&gr.capex>sr.capex)pts.push(T('rec.solar.far',{d:p.dist,gc:f(gr.capex),sc:f(sr.capex)}));
     else pts.push(T('rec.solar.npv',{snpv:f(sr.npv),gnpv:f(gr.npv)}));
     if(!wchk.ok)pts.push(wchk.reason);
     if(sys==='offgrid')pts.push(T('rec.solar.off'));
   } else if(rec==='grid'){
-    pts.push(T('rec.grid.cost',{gc:f(gr.capex),sc:f(sr.capex)}));
+    pts.push(T('rec.grid.npv',{gnpv:f(gr.npv),snpv:f(sr.npv)}));
+    if(gr.capex<sr.capex)pts.push(T('rec.grid.cost',{gc:f(gr.capex),sc:f(sr.capex)}));
     if(gr.uYr)pts.push(T('rec.grid.upg',{y:gr.uYr}));
   } else if(wr){
     pts.push(T('rec.wind',{cf:(windCF(prov.w)*100).toFixed(0),wnpv:f(wr.npv)}));

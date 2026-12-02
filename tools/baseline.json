@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T17:46:59.322Z",
+ "generated": "2026-12-02T18:01:20.337Z",
  "source": "git dff918d:index.html (v11)",
  "cases": [
   {
@@ -155,7 +155,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 6.6 M₺ < güneş 5.3 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.8 m/s — minimum eşiğin (4 m/s) altında."
@@ -318,7 +317,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Antalya'de 2.53 kWp/hane gerekli (GHI 1900). Şebeke 35 km uzak → hat 6.6 M₺ > güneş 5.3 M₺. Rüzgar hızı 3.8 m/s — minimum eşiğin (4 m/s) altında. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.8 m/s — minimum eşiğin (4 m/s) altında."
@@ -481,7 +479,6 @@
      "error": null
     },
     "rec": "wind",
-    "why": "Rüzgar CF %29 — NPV 13.4 M₺ en yüksek. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": true
     },
@@ -643,7 +640,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Çanakkale'de 2.96 kWp/hane gerekli (GHI 1620). Şebeke 35 km uzak → hat 6.6 M₺ > güneş 1.2 M₺. Off-Grid: batarya degradasyonu (%2.5/yıl) + 10. yıl yenileme dahil.",
     "wind": {
      "ok": true
     },
@@ -805,7 +801,6 @@
      "error": null
     },
     "rec": "wind",
-    "why": "Rüzgar CF %25 — NPV -3.3 M₺ en yüksek.",
     "wind": {
      "ok": true
     },
@@ -846,7 +841,6 @@
      "error": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
     },
     "rec": "grid",
-    "why": "Hat maliyeti 6.6 M₺ < güneş 6.0 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
@@ -1089,7 +1083,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Hakkari'de 2.86 kWp/hane gerekli (GHI 1680). Şebeke 80 km uzak → hat 14.7 M₺ > güneş 6.0 M₺. Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında.",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
@@ -1252,7 +1245,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 9.9 M₺ < güneş 54.0 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
@@ -1415,7 +1407,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Ankara'de 2.79 kWp/hane gerekli (GHI 1720). Güneş NPV (-2.0 M₺) > şebeke (-19.1 M₺). Rüzgar hızı 3.9 m/s — minimum eşiğin (4 m/s) altında.",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.9 m/s — minimum eşiğin (4 m/s) altında."
@@ -1578,7 +1569,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 6.6 M₺ < güneş 5.9 M₺. Uyarı: 2. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.9 m/s — minimum eşiğin (4 m/s) altında."
@@ -1661,7 +1651,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "İstanbul'de 3.16 kWp/hane gerekli (GHI 1520). Şebeke 35 km uzak → hat 6.6 M₺ > güneş 6.6 M₺. Rüzgar CF %10.4 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": false,
      "reason": "Rüzgar CF %10.4 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
@@ -1824,7 +1813,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Şanlıurfa'de 2.46 kWp/hane gerekli (GHI 1950). Şebeke 35 km uzak → hat 4.7 M₺ > güneş 2.7 M₺. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": true
     },
@@ -1986,7 +1974,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Şanlıurfa'de 2.46 kWp/hane gerekli (GHI 1950). Şebeke 35 km uzak → hat 6.6 M₺ > güneş 5.2 M₺. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": true
     },
@@ -2228,7 +2215,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 6.6 M₺ < güneş 7.6 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.2 m/s — minimum eşiğin (4 m/s) altında."
@@ -2391,7 +2377,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "İzmir'de 2.74 kWp/hane gerekli (GHI 1750). Şebeke 35 km uzak → hat 5.5 M₺ > güneş 28.8 M₺.",
     "wind": {
      "ok": true
     },
@@ -2553,7 +2538,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Erzurum'de 3.16 kWp/hane gerekli (GHI 1520). Şebeke 60 km uzak → hat 11.1 M₺ > güneş 6.6 M₺. Rüzgar hızı 3.4 m/s — minimum eşiğin (4 m/s) altında. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.4 m/s — minimum eşiğin (4 m/s) altında."
@@ -2716,7 +2700,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 2.7 M₺ < güneş 9.2 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar CF %10.4 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
@@ -2879,7 +2862,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 2.7 M₺ < güneş 9.2 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar CF %10.4 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
@@ -3042,7 +3024,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Balıkesir'de 2.96 kWp/hane gerekli (GHI 1620). Şebeke 35 km uzak → hat 8.4 M₺ > güneş 9.0 M₺. YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": true
     },
@@ -3164,7 +3145,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 6.6 M₺ < güneş 5.7 M₺. Uyarı: 4. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.4 m/s — minimum eşiğin (4 m/s) altında."
@@ -3206,7 +3186,6 @@
      "error": "Rüzgar CF %11.1 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
     },
     "rec": "grid",
-    "why": "Hat maliyeti 6.6 M₺ < güneş 24.0 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil).",
     "wind": {
      "ok": false,
      "reason": "Rüzgar CF %11.1 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
@@ -3449,7 +3428,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 6.6 M₺ < güneş 5.7 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil). YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": false,
      "reason": "Rüzgar CF %11.1 — ticari eşiğin (%15) altında. Bu ilde rüzgar fizibil değildir."
@@ -3612,7 +3590,6 @@
      "error": null
     },
     "rec": "solar",
-    "why": "Düzce'de 3.31 kWp/hane gerekli (GHI 1450). Şebeke 35 km uzak → hat 5.5 M₺ > güneş 5.8 M₺. Rüzgar hızı 3.5 m/s — minimum eşiğin (4 m/s) altında.",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.5 m/s — minimum eşiğin (4 m/s) altında."
@@ -3773,7 +3750,6 @@
      "error": null
     },
     "rec": "grid",
-    "why": "Hat maliyeti 6.6 M₺ < güneş 6.0 M₺. Uyarı: 7. yılda trafo kapasitesi aşılacak (tüketim artışı dahil). YEKDEM aktif: ilk 10 yıl garantili fiyat.",
     "wind": {
      "ok": false,
      "reason": "Rüzgar hızı 3.8 m/s — minimum eşiğin (4 m/s) altında."
@@ -3786,6 +3762,6 @@
  ],
  "sweep": {
   "count": 5832,
-  "sha256": "2f2d8d22efd695cceec63695200f49f9c51702bae4fa43f02df173fd6281d298"
+  "sha256": "0959048bbf36937771be6956b84e2294ea86cef7e2812898ee2f6825e4ed4a67"
  }
 }

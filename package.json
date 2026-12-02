@@ -1,0 +1,8 @@
+{
+  "name": "kirsal-enerji-simulatoru",
+  "private": true,
+  "description": "Rural energy investment and decision-support simulator (static web app, no build step)",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
